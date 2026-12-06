@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Se usar estes dados ou o código, por favor cite assim."
+title: "O custo energético da expansão da IA — dados e código suplementares"
+authors:
+  - family-names: "Garcia Bimbu"
+    given-names: "Mauricio"
+    orcid: "https://orcid.org/0009-0003-8798-4283"
+date-released: 2026-12-06
+license: MIT
+keywords:
+  - inteligência artificial
+  - data centers
+  - demanda de eletricidade
+  - emissões
+  - Brasil
