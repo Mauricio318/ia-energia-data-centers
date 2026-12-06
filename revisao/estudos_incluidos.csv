@@ -1,0 +1,32 @@
+ref_no_artigo,chave_bibtex,autores,titulo,veiculo,ano,tema_tabela_I
+13,Jin2026,Jin et al.,From gigabytes to gigatons: China's data centers and their carbon footprint from 2006 to 2050,Environmental Science & Technology,2026,Demanda observada e projecoes
+14,WangYLei2026,Wang et al.,Analysis of China's power development and the impact of data center energy consumption,Frontiers in Energy Research,2026,Demanda observada e projecoes
+15,ChenZM2025,Chen et al.,AI carbon footprint in China sets to double post-2030 carbon peaking,Energy Economics,2025,Demanda observada e projecoes
+16,Paccou2026,Paccou e Wijnhoven,Opening the black box of data center electricity consumption forecasting: An application of system dynamics modeling to Northern Virginia,Sustainable Futures,2026,Demanda observada e projecoes
+17,Bararzadeh2026,Bararzadeh Ledari e Shirafkan,"Beyond PUE: An integrated scenario assessment of electricity, cooling, polymer-elastomer demand, carbon, and circularity in AI data centers",Results in Engineering,2026,Demanda observada e projecoes
+18,Fan2026,Fan et al.,Data centre energy demand projections within shared socioeconomic pathways,Energy and Climate Change,2026,Demanda observada e projecoes
+19,Xie2026,Xie e Suh,Identifying AI-oriented data centers and their electricity consumption from facility-level public evidence,Energy and AI,2026,Participacao da IA
+20,Hankendi2026a,Hankendi et al.,Achieving net-zero for artificial intelligence: Big-tech's sustainability challenges from 2030 to 2050,Journal of Cleaner Production,2026,Participacao da IA
+21,Bogmans2026,Bogmans et al.,Power hungry: How AI will drive energy demand,Energy Economics,2026,"Emissoes, precos e matriz"
+22,Wang2026,Wang et al.,Artificial intelligence raises operational carbon emissions from data centers,Environmental Science and Ecotechnology,2026,"Emissoes, precos e matriz; Rebote e evidencia agregada"
+23,Guidi2026,Guidi et al.,Assessing the carbon emissions and energy consumption of US hyperscale data centres,Nature Sustainability,2026,"Emissoes, precos e matriz"
+24,LiC2026,Li et al.,Early evidence links data centre exposure to coal power retirement timelines,Nature Climate Change,2026,"Emissoes, precos e matriz"
+25,ChenY2026,Chen et al.,Spatially distributed air quality and health impacts of data center electricity demand in the United States,Environmental Research Letters,2026,"Emissoes, precos e matriz"
+26,Newkirk2025,Newkirk et al.,Empirically-calibrated H100 node power models for accurate AI training energy estimation,Environmental Research: Energy,2025,"Medicao, inferencia e eficiencia"
+27,Vercellino2026,Vercellino et al.,Measurement of generative AI workload power profiles for whole-facility data center infrastructure planning,Advances in Applied Energy,2026,"Medicao, inferencia e eficiencia"
+28,Yang2026,Yang et al.,Power-energy profiling of AI data center workloads reveals objective-specific grid flexibility and coordination risks,Advances in Applied Energy,2026,"Medicao, inferencia e eficiencia"
+29,McDonald2022,McDonald et al.,"Great power, great responsibility: Recommendations for reducing energy for training language models",Findings of ACL: NAACL 2022,2022,"Medicao, inferencia e eficiencia"
+30,Kim2026,Kim et al.,The cost of dynamic reasoning: Demystifying AI agents and test-time scaling from an AI infrastructure perspective,IEEE HPCA,2026,"Medicao, inferencia e eficiencia"
+31,Llopis2026,Llopis-Garcia,Accounting for purchased artificial intelligence inference in corporate greenhouse gas inventories: A token-based method,Sustainable Production and Consumption,2026,"Medicao, inferencia e eficiencia"
+32,Hankendi2026b,Hankendi et al.,"Beyond the carbon emissions of artificial intelligence (AI): A whole-systems energy and environmental sustainability analysis of datacenters in Denmark, Germany and Norway",Energy Research & Social Science,2026,Ciclo de vida
+33,Baeuerle2026,Baeuerle et al.,Green or greedy? An ecological analysis of data center GPU replacements,IEEE ICDE,2026,Ciclo de vida
+34,Alpine2026,Alpine et al.,AI-driven productivity gains enable more CO2 emissions than they avoid in a global energy-economy model,npj Climate Action,2026,Rebote e evidencia agregada
+35,Iqbal2026,Iqbal et al.,"Beyond the AI energy hype? Data-center-related establishment growth, electricity demand, and emissions across U.S. states",Frontiers in Environmental Science,2026,Rebote e evidencia agregada
+36,Yoo2026,Yoo et al.,Can renewable energy meet the surging power demand of artificial intelligence? A systematic review,Renewable and Sustainable Energy Reviews,2026,Rebote e evidencia agregada
+37,Magazzino2026,Magazzino e Fakher,"The energy economics of artificial intelligence data centers: Demand uncertainty, system costs, flexibility, and credible decarbonization",Energies,2026,Rebote e evidencia agregada
+38,KimJ2026,Kim et al.,"Reviewing the socio-technical dynamics of AI, data centers and digitalization on energy and the environment",Renewable and Sustainable Energy Reviews,2026,Rebote e evidencia agregada
+39,WangYZ2026,Wang et al.,Building accurate energy-use statistics for data centers,Engineering,2026,Governanca e mensuracao
+40,Szuchy2026,Szuchy,"Governing the unmeasured load: Hyperscale data centres, systemic risk and the assessment-management gap in EU law",European Journal of Risk Regulation,2026,Governanca e mensuracao
+41,Ebert2026,Ebert et al.,"AI, climate, and regulation: From data centers to the AI Act",Computer Law & Security Review,2026,Governanca e mensuracao
+42,Sass2026,Sass et al.,Legal governance and energy sustainability: Between the growing demand for data centers in Latin America and the limits of legal governance frameworks,"Revista de Direito, Estado e Telecomunicacoes",2026,Governanca e mensuracao
+43,Chen2025,Chen et al.,Electricity demand and grid impacts of AI data centers: Challenges and prospects,Nexus,2026,Governanca e mensuracao
