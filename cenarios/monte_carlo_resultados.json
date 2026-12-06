@@ -1,0 +1,170 @@
+{
+ "seed": 20261206,
+ "N": 200000,
+ "demand_TWh": {
+  "mean": 31.09705073931559,
+  "p5": 17.07718365675018,
+  "p25": 24.134508964848912,
+  "median": 30.255808449563744,
+  "p75": 37.193565711392296,
+  "p95": 48.11093278146088
+ },
+ "demand_share_of_2036_consumption_%": {
+  "mean": 3.1764096771517454,
+  "p5": 1.7443497095761167,
+  "p25": 2.465220527563729,
+  "median": 3.0904809447971138,
+  "p75": 3.7991384792024814,
+  "p95": 4.9142934403943705
+ },
+ "emissions_MtCO2": {
+  "mean": 4.896981454840482,
+  "p5": 0.2828068201047394,
+  "p25": 1.4903258329949258,
+  "median": 3.5802274711273925,
+  "p75": 7.074050412686704,
+  "p95": 13.917276120786061
+ },
+ "P(D > 30 TWh, PDE)": 0.510345,
+ "P(emissions above US-average intensity)": 0.105385,
+ "P(E < 2 Mt)": 0.322335,
+ "P(E > 10 Mt)": 0.132585,
+ "sobol_demand": {
+  "r": {
+   "S1": 0.683,
+   "ST": 0.703
+  },
+  "LF": {
+   "S1": 0.295,
+   "ST": 0.318
+  },
+  "a": {
+   "S1": 0.001,
+   "ST": 0.0
+  },
+  "EF": {
+   "S1": 0.001,
+   "ST": 0.0
+  }
+ },
+ "sobol_emissions": {
+  "r": {
+   "S1": 0.07,
+   "ST": 0.131
+  },
+  "LF": {
+   "S1": 0.029,
+   "ST": 0.059
+  },
+  "a": {
+   "S1": 0.402,
+   "ST": 0.556
+  },
+  "EF": {
+   "S1": 0.309,
+   "ST": 0.453
+  }
+ },
+ "robustness": {
+  "EF triangular, mode at gas combined cycle": {
+   "S1_supply(a+EF)": 0.72,
+   "S1_demand(r+LF)": 0.15,
+   "E_median": 4.3,
+   "E_p5_p95": [
+    0.4,
+    13.3
+   ]
+  },
+  "additionality Beta(2,5), mostly low": {
+   "S1_supply(a+EF)": 0.7,
+   "S1_demand(r+LF)": 0.21,
+   "E_median": 6.1,
+   "E_p5_p95": [
+    1.2,
+    15.8
+   ]
+  },
+  "additionality Beta(5,2), mostly high": {
+   "S1_supply(a+EF)": 0.71,
+   "S1_demand(r+LF)": 0.11,
+   "E_median": 2.1,
+   "E_p5_p95": [
+    0.3,
+    7.8
+   ]
+  },
+  "realization uniform(0.05, 0.60)": {
+   "S1_supply(a+EF)": 0.53,
+   "S1_demand(r+LF)": 0.24,
+   "E_median": 4.0,
+   "E_p5_p95": [
+    0.3,
+    20.9
+   ]
+  }
+ },
+ "by_additionality": [
+  {
+   "additionality": 0.0,
+   "intensity_median_t_per_MWh": 0.315,
+   "E_median_Mt": 8.93
+  },
+  {
+   "additionality": 0.25,
+   "intensity_median_t_per_MWh": 0.236,
+   "E_median_Mt": 6.69
+  },
+  {
+   "additionality": 0.5,
+   "intensity_median_t_per_MWh": 0.157,
+   "E_median_Mt": 4.46
+  },
+  {
+   "additionality": 0.75,
+   "intensity_median_t_per_MWh": 0.079,
+   "E_median_Mt": 2.23
+  },
+  {
+   "additionality": 1.0,
+   "intensity_median_t_per_MWh": 0.0,
+   "E_median_Mt": 0.0
+  }
+ ],
+ "hist_emissions": {
+  "edges": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   12.0,
+   14.0,
+   16.0,
+   18.0,
+   20.0,
+   22.0,
+   24.0,
+   26.0,
+   28.0,
+   30.0
+  ],
+  "density": [
+   0.3223,
+   0.2169,
+   0.1492,
+   0.1066,
+   0.0724,
+   0.0506,
+   0.0331,
+   0.0208,
+   0.0123,
+   0.0073,
+   0.0044,
+   0.0023,
+   0.0011,
+   0.0004,
+   0.0003
+  ]
+ }
+}

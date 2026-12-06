@@ -18,11 +18,14 @@ cenarios/
   resultados_2036.csv       demanda, participação e emissões em 2036
   sensibilidade_fator_carga.csv  sensibilidade das filas ao fator de carga (0,5 a 0,9)
   saida_completa.json       saída completa do script
+  monte_carlo_brasil.py     avaliação probabilística (Monte Carlo + índices de Sobol)
+  monte_carlo_resultados.json  distribuições, índices de Sobol e testes de robustez
+  monte_carlo_sobol.csv     índices de Sobol de 1ª ordem e totais
 ```
 
 ## Como reproduzir os cenários
 
-Requer apenas Python 3 (biblioteca padrão):
+Os cenários determinísticos requerem apenas Python 3 (biblioteca padrão):
 
 ```bash
 python3 cenarios/cenarios_brasil.py
@@ -43,6 +46,14 @@ Emissões = energia × fator de emissão, com três fatores: médio do SIN (38,5
 
 **Sensibilidade:** com fator de carga entre 0,5 e 0,9, C1 vai de 31 a 55 TWh e C2 de 91 a 163 TWh. Como o PDE expressa os data centers em demanda média (3,4 GW ≈ 30 TWh), a taxa de realização implícita da fila de 20,7 GW fica entre 18% e 33% (24% com fator de carga 0,7).
 
+### Avaliação probabilística (Monte Carlo)
+
+`python3 cenarios/monte_carlo_brasil.py` (requer `numpy`; semente fixa).
+
+Modelo: D = Q·r·FC·8760 h e E = D·(1−a)·FE_res, com Q = 20,7 GW (fila de acesso), r ~ Triangular(0,10; 0,235; 0,40), FC ~ U(0,5; 0,9), a (adicionalidade renovável) ~ U(0; 1) e FE_res ~ U(0,0385; 0,5895) t/MWh. Índices de Sobol estimados com desenho de Saltelli e estimadores de Jansen (N = 200.000).
+
+Resultados para 2036: demanda mediana 30,3 TWh (90%: 17,1–48,1); emissões medianas 3,6 MtCO₂ (90%: 0,3–13,9). As entradas do lado da oferta (a e FE_res) explicam ~71% da variância das emissões (1ª ordem), contra ~10% da demanda; a ordenação se mantém em quatro testes de robustez com distribuições alternativas.
+
 **Limitações:** não é um modelo de despacho; os fatores de emissão são constantes; o fator de carga de 0,7 é uma premissa; C1 e C2 supõem realização integral e são tetos.
 
 Todos os valores rotulados como *projetado* derivam de fontes de terceiros ou de premissas aqui declaradas. As fontes completas estão nas referências do artigo.
@@ -55,3 +66,7 @@ Todos os valores rotulados como *projetado* derivam de fontes de terceiros ou de
 ## Como citar
 
 Ver `CITATION.cff`. Enquanto o artigo estiver em avaliação, cite este repositório.
+
+## English summary
+
+Supplementary data and code for the manuscript *Efficiency gains versus absolute growth in AI-driven data center electricity demand: an evidence-graded synthesis and a probabilistic assessment for Brazil*. `revisao/` holds the search strategy, PRISMA-ScR counts and the 31 included studies; `cenarios/` holds the deterministic scenarios (`cenarios_brasil.py`) and the Monte Carlo / Sobol analysis (`monte_carlo_brasil.py`) with all outputs. File and variable names are in Portuguese; `entradas.csv` documents every input with its source.
