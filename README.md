@@ -1,4 +1,4 @@
-# O custo energético da expansão da IA — dados e código
+# O custo energético da expansão da IA: dados e código
 
 Material suplementar do artigo **"O Custo Energético da Expansão da IA: Demanda de Eletricidade de Data Centers, Eficiência e Efeito Rebote"**, de Mauricio Garcia Bimbu (ORCID [0009-0003-8798-4283](https://orcid.org/0009-0003-8798-4283)).
 
@@ -37,10 +37,10 @@ O script imprime os resultados e regrava os arquivos CSV da pasta `cenarios/`.
 
 | Cenário | Descrição |
 |---|---|
-| A — PDE | Grandes data centers do PDE 2036: 3 TWh (2026) → 30 TWh (2036), interpolado por CAGR |
-| B — Brasscom | Todos os data centers: 11,3 TWh (2024) → 27,3 TWh (2029); depois, desaceleração linear até 3,4% a.a. em 2036 (extrapolação deste trabalho) |
-| C1 — pedidos ONS | 7,04 GW de pedidos de data centers validados × fator de carga 0,7 × 8.760 h |
-| C2 — fila PNAST | 20,7 GW de carga de data centers na política de acesso × fator de carga 0,7 × 8.760 h |
+| A: PDE | Grandes data centers do PDE 2036: 3 TWh (2026) → 30 TWh (2036), interpolado por CAGR |
+| B: Brasscom | Todos os data centers: 11,3 TWh (2024) → 27,3 TWh (2029); depois, desaceleração linear até 3,4% a.a. em 2036 (extrapolação deste trabalho) |
+| C1: pedidos ONS | 7,04 GW de pedidos de data centers validados × fator de carga 0,7 × 8.760 h |
+| C2: fila PNAST | 20,7 GW de carga de data centers na política de acesso × fator de carga 0,7 × 8.760 h |
 
 Emissões = energia × fator de emissão, com três fatores: médio do SIN (38,5 kgCO₂/MWh, MCTI, 2023), térmica a gás em ciclo combinado (390 kgCO₂e/MWh) e média das térmicas fósseis do SIN (589,5 kgCO₂e/MWh), ambos do IEMA, ano-base 2024.
 
