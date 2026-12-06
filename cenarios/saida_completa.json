@@ -1,0 +1,88 @@
+{
+ "gA": 0.2589254117941673,
+ "gB": 0.1929351648110842,
+ "A": {
+  "2026": 3.0,
+  "2027": 3.78,
+  "2028": 4.75,
+  "2029": 5.99,
+  "2030": 7.54,
+  "2031": 9.49,
+  "2032": 11.94,
+  "2033": 15.04,
+  "2034": 18.93,
+  "2035": 23.83,
+  "2036": 30.0
+ },
+ "B": {
+  "2024": 11.3,
+  "2025": 13.48,
+  "2026": 16.08,
+  "2027": 19.18,
+  "2028": 22.88,
+  "2029": 27.3,
+  "2030": 31.95,
+  "2031": 36.66,
+  "2032": 41.24,
+  "2033": 45.45,
+  "2034": 49.06,
+  "2035": 51.84,
+  "2036": 53.6
+ },
+ "fila_TWh_2036": {
+  "C1_ONS_7GW_realizado23": 9.9,
+  "C2_EPE_3.4GW_lf1": 29.8,
+  "C3_ONS_7GW_lf0.7": 43.2,
+  "C4_PNAST_20.7GW_realizado23_lf0.7": 29.2,
+  "C5_PNAST_20.7GW_lf0.7": 126.9
+ },
+ "implied_lf_pde": 1.0072522159548751,
+ "real_epe": 0.1642512077294686,
+ "tab2036": {
+  "A_PDE": {
+   "TWh": 30.0,
+   "share_%": 3.1,
+   "Mt_SIN_medio": 1.16,
+   "Mt_gas_CC": 11.7,
+   "Mt_fossil_medio": 17.69,
+   "Mt_EUA_medio": 10.44,
+   "evitado_vs_EUA_Mt": 9.3
+  },
+  "B_Brasscom": {
+   "TWh": 53.6,
+   "share_%": 5.5,
+   "Mt_SIN_medio": 2.06,
+   "Mt_gas_CC": 20.9,
+   "Mt_fossil_medio": 31.6,
+   "Mt_EUA_medio": 18.65,
+   "evitado_vs_EUA_Mt": 16.6
+  },
+  "C_ONS7GW": {
+   "TWh": 43.2,
+   "share_%": 4.4,
+   "Mt_SIN_medio": 1.66,
+   "Mt_gas_CC": 16.84,
+   "Mt_fossil_medio": 25.45,
+   "Mt_EUA_medio": 15.02,
+   "evitado_vs_EUA_Mt": 13.4
+  },
+  "C_PNAST20.7": {
+   "TWh": 126.9,
+   "share_%": 13.0,
+   "Mt_SIN_medio": 4.89,
+   "Mt_gas_CC": 49.5,
+   "Mt_fossil_medio": 74.83,
+   "Mt_EUA_medio": 44.17,
+   "evitado_vs_EUA_Mt": 39.3
+  }
+ },
+ "cumA_TWh": 134.3,
+ "cumA_Mt": {
+  "SIN_medio": 5.2,
+  "gas_CC": 52.4,
+  "fossil_medio": 79.2,
+  "EUA_medio": 46.7
+ },
+ "A_fossil_vs_SIN2024_%": 76.0,
+ "razao_EF_fossil_sin": 15.3
+}
