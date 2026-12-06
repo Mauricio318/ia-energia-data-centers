@@ -1,0 +1,5 @@
+cenario,TWh,share_%,Mt_SIN_medio,Mt_gas_CC,Mt_fossil_medio,Mt_EUA_medio,evitado_vs_EUA_Mt
+A_PDE,30.0,3.1,1.16,11.7,17.69,10.44,9.3
+B_Brasscom,53.6,5.5,2.06,20.9,31.6,18.65,16.6
+C_ONS7GW,43.2,4.4,1.66,16.84,25.45,15.02,13.4
+C_PNAST20.7,126.9,13.0,4.89,49.5,74.83,44.17,39.3
