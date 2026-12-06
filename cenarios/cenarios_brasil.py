@@ -2,7 +2,8 @@
 
 Fontes (todas citadas no artigo):
 - PDE 2036 (EPE/MME): grandes DCs 3 TWh (2026) -> 30 TWh (2036); consumo total 979 TWh em 2036.
-- Caderno de Transmissao PDE 2036: PNAST com 20,7 GW de carga de DCs; EPE assume 3,4 GW implantados.
+- Caderno de Transmissao PDE 2036: PNAST com 20,7 GW de carga de DCs; EPE considera 3,4 GW
+  de demanda MEDIA de DCs (equivale aos ~30 TWh do PDE).
 - Brasscom: 11,3 TWh em 2024; 27,3 TWh em 2029.
 - ONS (Decreto 12.772): 38 pedidos de DCs validados, ~7,04 GW.
 - Fatores de emissao: SIN medio 38,5 kgCO2/MWh (MCTI, 2023); termica gas ciclo combinado
@@ -50,8 +51,18 @@ fila = {
     "C4_PNAST_20.7GW_realizado23_lf0.7": energy(20.7 * 0.23, 0.7),
     "C5_PNAST_20.7GW_lf0.7": energy(20.7, 0.7),
 }
-implied_lf_pde = 30 / (3.4 * HOURS / 1000)
-real_epe = 3.4 / 20.7
+implied_lf_pde = 30 / (3.4 * HOURS / 1000)  # ~1,0: confirma que 3,4 GW e demanda media
+real_epe = 3.4 / 20.7  # comparacao direta (media vs. potencia solicitada): subestima
+
+# Sensibilidade ao fator de carga (FC): energia das filas e realizacao implicita
+# (potencia instalada equivalente aos 3,4 GW medios = 3,4/FC, dividida pelos 20,7 GW da fila)
+sens = []
+for lf in (0.5, 0.6, 0.7, 0.8, 0.9):
+    sens.append({"FC": lf,
+                 "C1_ONS_7.04GW_TWh": round(energy(7.04, lf), 1),
+                 "C2_PNAST_20.7GW_TWh": round(energy(20.7, lf), 1),
+                 "GW_instalados_equiv_3.4GW_medios": round(3.4 / lf, 2),
+                 "realizacao_implicita_fila_%": round(100 * 3.4 / lf / 20.7, 1)})
 
 EF = {"SIN_medio": 0.0385, "gas_CC": 0.390, "fossil_medio": 0.5895, "EUA_medio": 0.348}
 
@@ -64,6 +75,7 @@ out = {
     "B": {y: round(x, 2) for y, x in B.items()},
     "fila_TWh_2036": {k: round(x, 1) for k, x in fila.items()},
     "implied_lf_pde": implied_lf_pde, "real_epe": real_epe,
+    "sensibilidade_FC": sens,
 }
 scen2036 = {"A_PDE": A[2036], "B_Brasscom": B[2036], "C_ONS7GW": fila["C3_ONS_7GW_lf0.7"],
             "C_PNAST20.7": fila["C5_PNAST_20.7GW_lf0.7"]}
@@ -87,13 +99,18 @@ print(json.dumps(out, indent=1, ensure_ascii=False))
 import csv, os
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "resultados_demanda_anual.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(["ano", "cenario_A_PDE_TWh", "cenario_B_Brasscom_TWh", "B_e_extrapolacao"])
     for y in years:
         w.writerow([y, round(A[y], 2) if y in A else "", round(B[y], 2), "sim" if y > 2029 else "nao"])
 with open(os.path.join(here, "resultados_2036.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     cols = ["TWh", "share_%", "Mt_SIN_medio", "Mt_gas_CC", "Mt_fossil_medio", "Mt_EUA_medio", "evitado_vs_EUA_Mt"]
     w.writerow(["cenario"] + cols)
     for k, row in tab.items():
         w.writerow([k] + [row[c] for c in cols])
+with open(os.path.join(here, "sensibilidade_fator_carga.csv"), "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(list(sens[0].keys()))
+    for row in sens:
+        w.writerow(list(row.values()))
