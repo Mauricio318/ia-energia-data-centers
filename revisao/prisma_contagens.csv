@@ -1,0 +1,15 @@
+etapa,quantidade,observacao
+registros_scopus,616,busca em 6 dez. 2026
+registros_web_of_science,393,busca em 6 dez. 2026
+duplicatas_removidas,382,registros da WoS ja indexados na Scopus
+registros_unicos_triados_por_titulo,627,
+excluidos_por_titulo,553,saldo apos recuperar 4 registros na verificacao cruzada entre bases
+resumos_avaliados,74,
+excluidos_por_resumo,43,total
+excluidos_sem_dado_quantitativo,20,revisoes narrativas; ensaios; perspectivas; tutoriais
+excluidos_escala_de_componente,6,componente ou servidor sem implicacao agregada
+excluidos_redundancia_ou_escopo,17,sobreposicao com estudo incluido ou escopo divergente
+incluidos_da_busca,31,29 novos + 2 preprints ja citados e depois publicados
+fontes_da_busca_inicial,36,
+fontes_oficiais_brasil,9,
+fontes_na_sintese_final,74,versao submetida; o caso Brasil acrescentou 2 fontes depois (76 no total)
