@@ -38,6 +38,43 @@
  },
  "implied_lf_pde": 1.0072522159548751,
  "real_epe": 0.1642512077294686,
+ "sensibilidade_FC": [
+  {
+   "FC": 0.5,
+   "C1_ONS_7.04GW_TWh": 30.8,
+   "C2_PNAST_20.7GW_TWh": 90.7,
+   "GW_instalados_equiv_3.4GW_medios": 6.8,
+   "realizacao_implicita_fila_%": 32.9
+  },
+  {
+   "FC": 0.6,
+   "C1_ONS_7.04GW_TWh": 37.0,
+   "C2_PNAST_20.7GW_TWh": 108.8,
+   "GW_instalados_equiv_3.4GW_medios": 5.67,
+   "realizacao_implicita_fila_%": 27.4
+  },
+  {
+   "FC": 0.7,
+   "C1_ONS_7.04GW_TWh": 43.2,
+   "C2_PNAST_20.7GW_TWh": 126.9,
+   "GW_instalados_equiv_3.4GW_medios": 4.86,
+   "realizacao_implicita_fila_%": 23.5
+  },
+  {
+   "FC": 0.8,
+   "C1_ONS_7.04GW_TWh": 49.3,
+   "C2_PNAST_20.7GW_TWh": 145.1,
+   "GW_instalados_equiv_3.4GW_medios": 4.25,
+   "realizacao_implicita_fila_%": 20.5
+  },
+  {
+   "FC": 0.9,
+   "C1_ONS_7.04GW_TWh": 55.5,
+   "C2_PNAST_20.7GW_TWh": 163.2,
+   "GW_instalados_equiv_3.4GW_medios": 3.78,
+   "realizacao_implicita_fila_%": 18.3
+  }
+ ],
  "tab2036": {
   "A_PDE": {
    "TWh": 30.0,
