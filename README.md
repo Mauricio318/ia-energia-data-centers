@@ -16,6 +16,7 @@ cenarios/
   entradas.csv              parâmetros usados, com valor, unidade, rótulo e fonte
   resultados_demanda_anual.csv   demanda anual por cenário, 2024–2036
   resultados_2036.csv       demanda, participação e emissões em 2036
+  sensibilidade_fator_carga.csv  sensibilidade das filas ao fator de carga (0,5 a 0,9)
   saida_completa.json       saída completa do script
 ```
 
@@ -39,6 +40,8 @@ O script imprime os resultados e regrava os arquivos CSV da pasta `cenarios/`.
 | C2 — fila PNAST | 20,7 GW de carga de data centers na política de acesso × fator de carga 0,7 × 8.760 h |
 
 Emissões = energia × fator de emissão, com três fatores: médio do SIN (38,5 kgCO₂/MWh, MCTI, 2023), térmica a gás em ciclo combinado (390 kgCO₂e/MWh) e média das térmicas fósseis do SIN (589,5 kgCO₂e/MWh), ambos do IEMA, ano-base 2024.
+
+**Sensibilidade:** com fator de carga entre 0,5 e 0,9, C1 vai de 31 a 55 TWh e C2 de 91 a 163 TWh. Como o PDE expressa os data centers em demanda média (3,4 GW ≈ 30 TWh), a taxa de realização implícita da fila de 20,7 GW fica entre 18% e 33% (24% com fator de carga 0,7).
 
 **Limitações:** não é um modelo de despacho; os fatores de emissão são constantes; o fator de carga de 0,7 é uma premissa; C1 e C2 supõem realização integral e são tetos.
 
