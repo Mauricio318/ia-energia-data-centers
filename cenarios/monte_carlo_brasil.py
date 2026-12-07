@@ -103,17 +103,21 @@ def main():
         "additionality Beta(2,5), mostly low": alt(lambda g, x, n: x.__setitem__((slice(None), 2), g.beta(2, 5, n))),
         "additionality Beta(5,2), mostly high": alt(lambda g, x, n: x.__setitem__((slice(None), 2), g.beta(5, 2, n))),
         "realization uniform(0.05, 0.60)": alt(lambda g, x, n: x.__setitem__((slice(None), 0), g.uniform(0.05, 0.60, n))),
+        # Independent of the EPE assumption: realization anchored only on the US queue completion rate
+        "realization triangular(0.05, 0.23, 0.50), US queue only": alt(lambda g, x, n: x.__setitem__((slice(None), 0), g.triangular(0.05, 0.23, 0.50, n))),
     }
     rob = {}
     for name, sampler in variants.items():
         g = np.random.default_rng(SEED + 1)
         A2, B2 = sampler(g, N // 2), sampler(g, N // 2)
         s1, _ = sobol(emissions, A2, B2)
-        E2 = emissions(A2)
+        E2, D2 = emissions(A2), demand(A2)
         rob[name] = {"S1_supply(a+EF)": round(float(s1[2] + s1[3]), 2),
                      "S1_demand(r+LF)": round(float(s1[0] + s1[1]), 2),
                      "E_median": round(float(np.median(E2)), 1),
-                     "E_p5_p95": [round(float(v), 1) for v in np.percentile(E2, [5, 95])]}
+                     "E_p5_p95": [round(float(v), 1) for v in np.percentile(E2, [5, 95])],
+                     "D_median": round(float(np.median(D2)), 1),
+                     "D_p5_p95": [round(float(v), 1) for v in np.percentile(D2, [5, 95])]}
     out["robustness"] = rob
 
     # Emission intensity of the data-centre load as a function of additionality
