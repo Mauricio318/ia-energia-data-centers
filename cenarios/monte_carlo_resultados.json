@@ -73,6 +73,11 @@
    "E_p5_p95": [
     0.4,
     13.3
+   ],
+   "D_median": 30.2,
+   "D_p5_p95": [
+    17.1,
+    48.2
    ]
   },
   "additionality Beta(2,5), mostly low": {
@@ -82,6 +87,11 @@
    "E_p5_p95": [
     1.2,
     15.8
+   ],
+   "D_median": 30.2,
+   "D_p5_p95": [
+    17.1,
+    48.2
    ]
   },
   "additionality Beta(5,2), mostly high": {
@@ -91,6 +101,11 @@
    "E_p5_p95": [
     0.3,
     7.8
+   ],
+   "D_median": 30.2,
+   "D_p5_p95": [
+    17.1,
+    48.2
    ]
   },
   "realization uniform(0.05, 0.60)": {
@@ -100,6 +115,25 @@
    "E_p5_p95": [
     0.3,
     20.9
+   ],
+   "D_median": 39.9,
+   "D_p5_p95": [
+    9.5,
+    78.7
+   ]
+  },
+  "realization triangular(0.05, 0.23, 0.50), US queue only": {
+   "S1_supply(a+EF)": 0.63,
+   "S1_demand(r+LF)": 0.17,
+   "E_median": 3.6,
+   "E_p5_p95": [
+    0.3,
+    15.4
+   ],
+   "D_median": 31.6,
+   "D_p5_p95": [
+    13.7,
+    56.9
    ]
   }
  },
