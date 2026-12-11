@@ -6,8 +6,9 @@ and total-order Sobol indices (Saltelli sampling, Jansen estimators).
 
 Inputs (see entradas.csv for sources):
   Q    data-centre load registered in the PNAST access queue      20.7 GW (fixed, observed)
-  r    share of queued capacity that is built and operating        triangular(0.10, 0.235, 0.40)
-       anchors: ~23% of queued US capacity reached operation (LBNL Queued Up 2025);
+  r    share of queued capacity that is built and operating        triangular(0.10, 0.18, 0.40)
+       anchors: 13% of US capacity queued in 2000-2019 reached commercial operation by
+       end-2024 and another 10% was still active (LBNL Queued Up 2025);
        EPE's 3.4 GW of average demand implies 18-33% for load factors 0.9-0.5
   LF   annual load factor of the built capacity                    uniform(0.5, 0.9)
   a    share of data-centre consumption matched by additional       uniform(0, 1)
@@ -35,7 +36,7 @@ NAMES = ["r", "LF", "a", "EF"]
 
 
 def sample(rng, n):
-    r = rng.triangular(0.10, 0.235, 0.40, n)
+    r = rng.triangular(0.10, 0.18, 0.40, n)
     lf = rng.uniform(0.5, 0.9, n)
     a = rng.uniform(0.0, 1.0, n)
     ef = rng.uniform(0.0385, 0.5895, n)
@@ -103,8 +104,9 @@ def main():
         "additionality Beta(2,5), mostly low": alt(lambda g, x, n: x.__setitem__((slice(None), 2), g.beta(2, 5, n))),
         "additionality Beta(5,2), mostly high": alt(lambda g, x, n: x.__setitem__((slice(None), 2), g.beta(5, 2, n))),
         "realization uniform(0.05, 0.60)": alt(lambda g, x, n: x.__setitem__((slice(None), 0), g.uniform(0.05, 0.60, n))),
-        # Independent of the EPE assumption: realization anchored only on the US queue completion rate
-        "realization triangular(0.05, 0.23, 0.50), US queue only": alt(lambda g, x, n: x.__setitem__((slice(None), 0), g.triangular(0.05, 0.23, 0.50, n))),
+        # Independent of the EPE assumption: mode at the US operating share (13%), upper bound at
+        # operating plus still-active (23%)
+        "realization triangular(0.05, 0.13, 0.23), US queue only": alt(lambda g, x, n: x.__setitem__((slice(None), 0), g.triangular(0.05, 0.13, 0.23, n))),
     }
     rob = {}
     for name, sampler in variants.items():

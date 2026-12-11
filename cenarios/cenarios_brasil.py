@@ -9,7 +9,8 @@ Fontes (todas citadas no artigo):
 - Fatores de emissao: SIN medio 38,5 kgCO2/MWh (MCTI, 2023); termica gas ciclo combinado
   390 kgCO2e/MWh e media termica fossil do SIN 589,5 kgCO2e/MWh (IEMA, ano-base 2024);
   media EUA ~348 gCO2/kWh (Guidi et al.).
-- Taxa de realizacao de filas: 23% (EUA, 77% retirados; Rand et al.); implicita EPE 3,4/20,7.
+- Taxa de realizacao de filas: 13% em operacao comercial (EUA, capacidade enfileirada 2000-2019;
+  10% ainda ativos, 77% retirados; Rand et al.); implicita EPE 3,4/20,7.
 """
 import json
 
@@ -45,10 +46,10 @@ def energy(gw, lf):
     return gw * lf * HOURS / 1000  # TWh
 
 fila = {
-    "C1_ONS_7GW_realizado23": energy(7.04 * 0.23, 0.7),
+    "C1_ONS_7GW_realizado13": energy(7.04 * 0.13, 0.7),
     "C2_EPE_3.4GW_lf1": energy(3.4, 1.0),
     "C3_ONS_7GW_lf0.7": energy(7.04, 0.7),
-    "C4_PNAST_20.7GW_realizado23_lf0.7": energy(20.7 * 0.23, 0.7),
+    "C4_PNAST_20.7GW_realizado13_lf0.7": energy(20.7 * 0.13, 0.7),
     "C5_PNAST_20.7GW_lf0.7": energy(20.7, 0.7),
 }
 implied_lf_pde = 30 / (3.4 * HOURS / 1000)  # ~1,0: confirma que 3,4 GW e demanda media

@@ -50,9 +50,11 @@ Emissões = energia × fator de emissão, com três fatores: médio do SIN (38,5
 
 `python3 cenarios/monte_carlo_brasil.py` (requer `numpy`; semente fixa).
 
-Modelo: D = Q·r·FC·8760 h e E = D·(1−a)·FE_res, com Q = 20,7 GW (fila de acesso), r ~ Triangular(0,10; 0,235; 0,40), FC ~ U(0,5; 0,9), a (adicionalidade renovável) ~ U(0; 1) e FE_res ~ U(0,0385; 0,5895) t/MWh. Índices de Sobol estimados com desenho de Saltelli e estimadores de Jansen (N = 200.000).
+Modelo: D = Q·r·FC·8760 h e E = D·(1−a)·FE_res, com Q = 20,7 GW (fila de acesso), r ~ Triangular(0,10; 0,18; 0,40), FC ~ U(0,5; 0,9), a (adicionalidade renovável) ~ U(0; 1) e FE_res ~ U(0,0385; 0,5895) t/MWh. Índices de Sobol estimados com desenho de Saltelli e estimadores de Jansen (N = 200.000).
 
-Resultados para 2036: demanda mediana 30,3 TWh (90%: 17,1–48,1); emissões medianas 3,6 MtCO₂ (90%: 0,3–13,9). As entradas do lado da oferta (a e FE_res) explicam ~71% da variância das emissões (1ª ordem), contra ~10% da demanda; a ordenação se mantém em cinco testes de robustez com distribuições alternativas. Um deles ancora a taxa de realização apenas na fila dos EUA, r ~ Triangular(0,05; 0,23; 0,50), sem usar a premissa da EPE: a demanda mediana fica em 31,6 TWh (90%: 13,7–56,9), próxima do PDE.
+A moda de r fica entre os 13% da capacidade enfileirada nos EUA (2000–2019) que entrou em operação comercial até 2024 e os 23% que estavam em operação ou ainda ativos (LBNL, Queued Up 2025).
+
+Resultados para 2036: demanda mediana 27,4 TWh (90%: 15,7–46,5); emissões medianas 3,3 MtCO₂ (90%: 0,3–13,0). As entradas do lado da oferta (a e FE_res) explicam ~69% da variância das emissões (1ª ordem), contra ~11% da demanda; a ordenação se mantém em cinco testes de robustez com distribuições alternativas. Um deles usa apenas os dados da fila dos EUA, r ~ Triangular(0,05; 0,13; 0,23), sem a premissa da EPE: a demanda mediana cai para 16,8 TWh (90%: 9,1–27,4), abaixo do PDE, e as emissões medianas para 2,0 MtCO₂.
 
 **Limitações:** não é um modelo de despacho; os fatores de emissão são constantes; o fator de carga de 0,7 é uma premissa; C1 e C2 supõem realização integral e são tetos.
 

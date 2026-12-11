@@ -8,7 +8,7 @@ crescimento_consumo_nacional,3.4,%/ano,projetado,PDE 2036 (EPE/MME),EPE_PDE2036
 carga_DCs_pedidos_ONS,7.04,GW,observado,ONS (Decreto 12.772/2025) via Agencia iNFRA,ONS2026
 carga_DCs_fila_PNAST,20.7,GW,observado,Caderno de Transmissao do PDE 2036,EPE_Transmissao2036
 carga_DCs_implantada_EPE_10anos,3.4,GW,projetado,Caderno de Transmissao do PDE 2036,EPE_Transmissao2036
-taxa_realizacao_filas_EUA,0.23,fracao,observado,Rand et al. (LBNL Queued Up 2025): 77% retirados,Rand2025
+taxa_realizacao_filas_EUA,0.13,fracao,observado,Rand et al. (LBNL Queued Up 2025): 13% em operacao; 10% ainda ativos; 77% retirados,Rand2025
 fator_de_carga,0.7,fracao,premissa,premissa do artigo (testada no texto),-
 FE_SIN_medio,0.0385,tCO2/MWh,observado,MCTI (ano-base 2023),MCTI_FE2023
 FE_gas_ciclo_combinado,0.390,tCO2e/MWh,observado,IEMA inventario termeletricas (ano-base 2024),IEMA2025

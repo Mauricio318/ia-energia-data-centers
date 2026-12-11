@@ -30,10 +30,10 @@
   "2036": 53.6
  },
  "fila_TWh_2036": {
-  "C1_ONS_7GW_realizado23": 9.9,
+  "C1_ONS_7GW_realizado13": 5.6,
   "C2_EPE_3.4GW_lf1": 29.8,
   "C3_ONS_7GW_lf0.7": 43.2,
-  "C4_PNAST_20.7GW_realizado23_lf0.7": 29.2,
+  "C4_PNAST_20.7GW_realizado13_lf0.7": 16.5,
   "C5_PNAST_20.7GW_lf0.7": 126.9
  },
  "implied_lf_pde": 1.0072522159548751,
