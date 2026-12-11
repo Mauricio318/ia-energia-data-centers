@@ -1,8 +1,9 @@
 """Carbon and water footprints of data-centre electricity demand in Brazil, 2036.
 
-Extends the demand model of cenarios/monte_carlo_brasil.py with on-site (direct)
-and off-site (indirect, electricity-related) water consumption under attributional
-and consequential accounting conventions.
+Self-contained model for the manuscript "Carbon and water footprints of AI-driven data
+center growth on a hydro-dominated grid". Demand: D = Q r LF H. Footprints: on-site
+(direct) and electricity-related (indirect) water, and carbon, under attributional and
+consequential accounting conventions; Monte Carlo with Sobol indices.
 
 Run: python3 modelo_agua_carbono.py   (numpy only; fixed seed)
 """
@@ -34,25 +35,33 @@ WI_FULL = NET_EVAP_SIN * SEC_YR / (GEN_2019_TWH * 1e6)
 HYDRO_SHARE = 0.609             # hydro share of generation, 2024 (MME)
 WI_WEIGHTED = 1.72 * HYDRO_SHARE  # Liang (2026) hydro factor x hydro share
 
-NAMES = ["r", "LF", "a", "theta", "w_th", "e", "WUE_ev", "PUE_ev", "PUE_air"]
+NAMES = ["r", "LF", "a", "theta", "w_th", "e", "WUE_ev", "PUE_ev", "PUE_air", "w_h"]
 
 
-def sample(rng, n, r_dist=(0.10, 0.235, 0.40), e_max=1.0, wth=(W_GAS_OT, W_COAL_TOWER)):
+# Realization share r: mode 0.18, midway between the 13% of US queued capacity (2000-2019)
+# that reached operation by end-2024 and the 23% that was operating or still active
+# (LBNL Queued Up 2025); range 0.10-0.40 covers the 18-33% implied by EPE's 3.4 GW.
+R_BASE = (0.10, 0.18, 0.40)
+R_US_ONLY = (0.05, 0.13, 0.23)
+
+
+def sample(rng, n, r_dist=R_BASE, e_min=0.0, e_max=1.0, wth=(W_GAS_OT, W_COAL_TOWER), wh=(0.0, 0.0)):
     return np.column_stack([
         rng.triangular(*r_dist, n),         # r      realization share of the queue
         rng.uniform(0.5, 0.9, n),           # LF     load factor
         rng.uniform(0.0, 1.0, n),           # a      share matched by additional renewables
         rng.uniform(0.0, 1.0, n),           # theta  thermal share of residual supply
         rng.uniform(*wth, n),               # w_th   thermal water consumption (m3/MWh)
-        rng.uniform(0.0, e_max, n),         # e      evaporative share of IT load
+        rng.uniform(e_min, e_max, n),       # e      evaporative share of IT load
         rng.uniform(1.0, 2.0, n),           # WUE_ev L/kWh
         rng.uniform(1.15, 1.35, n),         # PUE_ev
         rng.uniform(1.30, 1.60, n),         # PUE_air
+        rng.uniform(*wh, n),                # w_h    marginal water of non-fossil residual supply (m3/MWh)
     ])
 
 
 def parts(x):
-    r, lf, a, th, wth, e, wue, pev, pair = x.T
+    r, lf, a, th, wth, e, wue, pev, pair, wh = x.T
     D = Q_GW * r * lf * H / 1000.0                  # TWh, facility (grid) demand
     pue = e * pev + (1 - e) * pair
     E_it = D / pue                                  # TWh
@@ -60,7 +69,7 @@ def parts(x):
     s = F_AVG + th * (1 - F_AVG)                    # fossil-equivalent share of residual supply
     res = D * (1 - a)                               # TWh not matched by additional renewables
     C = res * s * EF_FOS                            # MtCO2
-    W_ind = res * s * wth                           # Mm3  (TWh x m3/MWh)
+    W_ind = res * (s * wth + (1 - s) * wh)          # Mm3  (TWh x m3/MWh)
     return D, C, W_dir, W_ind
 
 
@@ -162,6 +171,11 @@ def main():
                     "direct_cut_pct": round(100 * (1 - g_a["W_dir"] / g_e["W_dir"]), 1),
                     "extra_energy_pct": round(100 * (1.45 / 1.25 - 1), 1)}
 
+    # Break-even marginal water intensity for switching evaporative -> air cooling
+    out["breakeven"] = {"w_star_archetypes": round((1.8 - WUE_AIR) / (1.45 - 1.25), 2),
+                        "w_star_range": [round((1.0 - WUE_AIR) / 0.30, 1), round((2.0 - WUE_AIR) / 0.10, 1)],
+                        "hydro_fraction_of_avg_evap_at_w_star": round(((1.8 - WUE_AIR) / 0.20) / (WI_FULL * GEN_2019_TWH / HYDRO_2019_TWH), 3)}
+
     # Liang (2026) benchmark: ~550 MW IT, PUE 1.5, WUE 1.8 L/kWh, full load
     E_l = 0.55 * H / 1000
     out["liang_benchmark"] = {"direct": round(E_l * 1.8, 2), "indirect_gas": round(E_l * 1.5 * W_GAS_TOWER, 2),
@@ -171,6 +185,7 @@ def main():
     rng = np.random.default_rng(SEED)
     A, B = sample(rng, N), sample(rng, N)
     out["MC_base"] = summarize(A)
+    out["model_evaluations_per_output"] = N * (len(NAMES) + 2)
     for lab, m in (("carbon", carbon), ("water", water)):
         s1, st = sobol(m, A, B)
         lo, hi = sobol_ci(m, A[:50_000], B[:50_000])
@@ -179,8 +194,8 @@ def main():
                                for n, a, b, l, h in zip(NAMES, s1, st, lo, hi)}
     s1w, _ = sobol(water, A, B)
     out["water_grouped_S1"] = {"demand(r,LF)": round(float(s1w[0] + s1w[1]), 2),
-                               "supply(a,theta,w_th)": round(float(s1w[2] + s1w[3] + s1w[4]), 2),
-                               "cooling(e,WUE,PUE)": round(float(s1w[5:].sum()), 2)}
+                               "supply(a,theta,w_th,w_h)": round(float(s1w[2] + s1w[3] + s1w[4] + s1w[9]), 2),
+                               "cooling(e,WUE,PUE)": round(float(s1w[5:9].sum()), 2)}
     edges = np.arange(0, 125, 5.0)
     _, _, wd, wi = parts(A)
     cnt, _ = np.histogram(np.clip(wd + wi, 0, 119.99), bins=edges)
@@ -189,8 +204,10 @@ def main():
     # Robustness variants
     rob = {}
     for name, kw in (("closed-loop fleet, e~U(0,0.4)", dict(e_max=0.4)),
-                     ("realization from US queue only, Tri(0.05,0.23,0.50)", dict(r_dist=(0.05, 0.23, 0.50))),
-                     ("thermal water down to 0 (seawater once-through)", dict(wth=(0.0, W_COAL_TOWER)))):
+                     ("Redata-compliant fleet, all air-cooled (e=0)", dict(e_max=0.0)),
+                     ("realization from US data only, Tri(0.05,0.13,0.23)", dict(r_dist=R_US_ONLY)),
+                     ("thermal freshwater down to 0 (seawater once-through)", dict(wth=(0.0, W_COAL_TOWER))),
+                     ("non-zero marginal hydro water, w_h~U(0,1.72)", dict(wh=(0.0, 1.72)))):
         g = np.random.default_rng(SEED + 1)
         A2, B2 = sample(g, N // 2, **kw), sample(g, N // 2, **kw)
         s1, _ = sobol(water, A2, B2)
