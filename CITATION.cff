@@ -12,6 +12,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-7129-3810"
 repository-code: "https://github.com/Mauricio318/ia-energia-data-centers"
 version: "1.0.0"
+doi: "10.5281/zenodo.25108172"
 date-released: 2026-12-11
 license: MIT
 keywords:

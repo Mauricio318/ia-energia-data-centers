@@ -32,7 +32,7 @@ Semente fixa (20261210); N = 200.000 amostras base, 2,4 milhões de avaliações
 
 ## Como citar
 
-Use o DOI do Zenodo indicado no README principal (versão 1.0.0) ou o `CITATION.cff` da raiz.
+Garcia Bimbu, M.; da Cunha Machado, C. (2026). *Data and code: electricity demand, carbon and water footprints of AI-driven data centers in Brazil*, v1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25108172
 
 ## Licença
 
