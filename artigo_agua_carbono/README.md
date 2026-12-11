@@ -8,7 +8,7 @@ Esta pasta é autocontida: não depende dos arquivos das outras pastas do reposi
 
 | Arquivo | Descrição |
 |---|---|
-| `modelo_agua_carbono.py` | Modelo completo: demanda 2036, pegadas de carbono e de água (direta e associada à eletricidade), convenções atribucional e consequencial, arquétipos de resfriamento e de localização, limiar ΔWUE/ΔPUE, Monte Carlo com índices de Sobol (Saltelli/Jansen), intervalos por bootstrap e seis casos de robustez |
+| `modelo_agua_carbono.py` | Modelo completo: demanda 2036, pegadas de carbono e de água (direta e associada à eletricidade), convenções atribucional e consequencial, arquétipos de resfriamento e de localização, limiar ΔWUE/ΔPUE, Monte Carlo com índices de Sobol (Saltelli/Jansen), intervalos por bootstrap e cinco casos de robustez |
 | `resultados_agua_carbono.json` | Saída completa do modelo (todos os números do artigo) |
 | `evaporacao_sin_2001_2019.csv` | Evaporação líquida anual (m³/s) dos 157 reservatórios do SIN e de todos os reservatórios, 2001–2019 |
 | `extrair_evaporacao_sin.py` | Reconstrói o CSV acima a partir da planilha da ANA |
