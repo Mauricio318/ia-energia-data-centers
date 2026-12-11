@@ -1,93 +1,78 @@
 {
  "WI_full_m3_per_MWh": 32.1,
- "WI_weighted_m3_per_MWh": 0.95,
- "scenarioA_matrix": {
-  "evaporative 1.8 L/kWh": {
-   "direct_Mm3": 41.54,
-   "attrib_instream": {
-    "C_Mt": 1.16,
-    "W_ind_Mm3": 0.0
-   },
-   "attrib_weighted": {
-    "C_Mt": 1.16,
-    "W_ind_Mm3": 28.4
-   },
-   "attrib_full": {
-    "C_Mt": 1.16,
-    "W_ind_Mm3": 964.0
-   },
-   "conseq_gasCC": {
-    "C_Mt": 11.7,
-    "W_ind_Mm3": 22.5
-   },
-   "conseq_fossilavg": {
-    "C_Mt": 17.69,
-    "W_ind_Mm3": 78.0
-   },
-   "conseq_newwind": {
-    "C_Mt": 0.0,
-    "W_ind_Mm3": 0.0
-   }
+ "WI_weighted_m3_per_MWh": 1.05,
+ "W_gas_tower": 0.776,
+ "W_gas_ot": 0.379,
+ "W_coal_tower": 2.6,
+ "F_avg": 0.0653,
+ "scenarioA": {
+  "E_it_TWh": 23.08,
+  "direct_evap_1.8_Mm3": 41.5,
+  "direct_air_0.05_Mm3": 1.15,
+  "attrib": {
+   "C_Mt": 1.16,
+   "W_instream": 0.0,
+   "W_weighted": 31.4,
+   "W_full": 964.0
   },
-  "air-cooled 0.05 L/kWh": {
-   "direct_Mm3": 1.15,
-   "attrib_instream": {
-    "C_Mt": 1.16,
-    "W_ind_Mm3": 0.0
-   },
-   "attrib_weighted": {
-    "C_Mt": 1.16,
-    "W_ind_Mm3": 28.4
-   },
-   "attrib_full": {
-    "C_Mt": 1.16,
-    "W_ind_Mm3": 964.0
-   },
-   "conseq_gasCC": {
-    "C_Mt": 11.7,
-    "W_ind_Mm3": 22.5
-   },
-   "conseq_fossilavg": {
-    "C_Mt": 17.69,
-    "W_ind_Mm3": 78.0
-   },
-   "conseq_newwind": {
-    "C_Mt": 0.0,
-    "W_ind_Mm3": 0.0
-   }
+  "conseq_gas": {
+   "C_Mt": 11.7,
+   "W": 23.3
+  },
+  "conseq_fossil": {
+   "C_Mt": 17.69,
+   "W": 78.0
   }
  },
- "archetypes_100MW_IT": {
-  "SP grid, evaporative": {
-   "facility_TWh": 0.876,
-   "direct_Mm3": 1.261,
-   "C_attrib_Mt": 0.034,
-   "C_conseq_gas_Mt": 0.342,
-   "Wind_conseq_gas_Mm3": 0.657,
-   "Wind_attrib_full_Mm3": 28.14
+ "archetypes": {
+  "grid, evaporative": {
+   "TWh": 0.876,
+   "W_dir": 1.261,
+   "W_ind_gas": 0.68,
+   "W_tot_gas": 1.941,
+   "C_gas_kt": 342.0,
+   "W_ind_full": 28.14,
+   "W_tot_full": 29.4,
+   "C_attrib_kt": 33.7
   },
-  "SP grid, air-cooled": {
-   "facility_TWh": 1.016,
-   "direct_Mm3": 0.035,
-   "C_attrib_Mt": 0.039,
-   "C_conseq_gas_Mt": 0.396,
-   "Wind_conseq_gas_Mm3": 0.762,
-   "Wind_attrib_full_Mm3": 32.64
+  "grid, air-cooled": {
+   "TWh": 1.016,
+   "W_dir": 0.035,
+   "W_ind_gas": 0.788,
+   "W_tot_gas": 0.824,
+   "C_gas_kt": 396.0,
+   "W_ind_full": 32.64,
+   "W_tot_full": 32.68,
+   "C_attrib_kt": 39.1
   },
-  "CE dedicated wind, air-cooled": {
-   "facility_TWh": 1.016,
-   "direct_Mm3": 0.035,
-   "C_Mt": 0.0,
-   "Wind_Mm3": 0.0
+  "wind, evaporative": {
+   "TWh": 0.876,
+   "W_dir": 1.261,
+   "W_ind": 0.0,
+   "C_kt": 0.0
   },
-  "CE dedicated wind, evaporative": {
-   "facility_TWh": 0.876,
-   "direct_Mm3": 1.261,
-   "C_Mt": 0.0,
-   "Wind_Mm3": 0.0
+  "wind, air-cooled": {
+   "TWh": 1.016,
+   "W_dir": 0.035,
+   "W_ind": 0.0,
+   "C_kt": 0.0
   }
  },
- "MC": {
+ "trade": {
+  "water_saved_Mm3": 1.117,
+  "saved_pct": 57.5,
+  "extra_CO2_t": 54000.0,
+  "m3_per_tCO2": 20.7,
+  "direct_cut_pct": 97.2,
+  "extra_energy_pct": 16.0
+ },
+ "liang_benchmark": {
+  "direct": 8.67,
+  "indirect_gas": 5.61,
+  "total": 14.3,
+  "liang_total": 16.1
+ },
+ "MC_base": {
   "D_TWh": [
    17.05,
    30.26,
@@ -100,97 +85,357 @@
   ],
   "W_dir_Mm3": [
    2.34,
-   15.89,
-   43.29
+   15.92,
+   43.2
   ],
   "W_ind_Mm3": [
-   0.38,
-   8.47,
-   41.55
+   0.56,
+   7.79,
+   39.97
   ],
   "W_tot_Mm3": [
-   6.58,
-   27.4,
-   70.19
+   6.64,
+   26.75,
+   68.66
   ],
-  "share_indirect_median": 0.36,
-  "P(W_ind > W_dir)": 0.34,
-  "corr_C_W": 0.72
+  "indirect_share_median": 0.35,
+  "P(W_ind>W_dir)": 0.323,
+  "rho_C_W": 0.67,
+  "W_ind_full_attribution_Mm3": [
+   547.55,
+   972.16,
+   1547.11
+  ]
  },
  "sobol_carbon": {
-  "r": [
-   0.079,
-   0.129
-  ],
-  "LF": [
-   0.037,
-   0.059
-  ],
-  "a": [
-   0.403,
-   0.547
-  ],
-  "theta": [
-   0.314,
-   0.449
-  ],
-  "e": [
-   0.003,
-   0.0
-  ],
-  "WUE_ev": [
-   0.003,
-   0.0
-  ],
-  "w_th": [
-   0.003,
-   0.0
-  ],
-  "PUE_ev": [
-   0.003,
-   0.0
-  ],
-  "PUE_air": [
-   0.003,
-   0.0
-  ]
+  "r": {
+   "S1": 0.079,
+   "ST": 0.129,
+   "S1_95ci_N50k": [
+    0.071,
+    0.092
+   ]
+  },
+  "LF": {
+   "S1": 0.037,
+   "ST": 0.059,
+   "S1_95ci_N50k": [
+    0.034,
+    0.055
+   ]
+  },
+  "a": {
+   "S1": 0.403,
+   "ST": 0.547,
+   "S1_95ci_N50k": [
+    0.402,
+    0.422
+   ]
+  },
+  "theta": {
+   "S1": 0.314,
+   "ST": 0.449,
+   "S1_95ci_N50k": [
+    0.313,
+    0.332
+   ]
+  },
+  "w_th": {
+   "S1": 0.003,
+   "ST": 0.0,
+   "S1_95ci_N50k": [
+    0.002,
+    0.018
+   ]
+  },
+  "e": {
+   "S1": 0.003,
+   "ST": 0.0,
+   "S1_95ci_N50k": [
+    0.002,
+    0.018
+   ]
+  },
+  "WUE_ev": {
+   "S1": 0.003,
+   "ST": 0.0,
+   "S1_95ci_N50k": [
+    0.002,
+    0.018
+   ]
+  },
+  "PUE_ev": {
+   "S1": 0.003,
+   "ST": 0.0,
+   "S1_95ci_N50k": [
+    0.002,
+    0.018
+   ]
+  },
+  "PUE_air": {
+   "S1": 0.003,
+   "ST": 0.0,
+   "S1_95ci_N50k": [
+    0.002,
+    0.018
+   ]
+  }
  },
  "sobol_water": {
-  "r": [
-   0.154,
-   0.201
-  ],
-  "LF": [
-   0.069,
-   0.091
-  ],
-  "a": [
-   0.137,
-   0.222
-  ],
-  "theta": [
-   0.142,
-   0.223
-  ],
-  "e": [
-   0.273,
-   0.307
-  ],
-  "WUE_ev": [
-   0.031,
-   0.043
-  ],
-  "w_th": [
-   0.043,
-   0.083
-  ],
-  "PUE_ev": [
-   0.001,
-   0.002
-  ],
-  "PUE_air": [
-   0.001,
-   0.001
-  ]
+  "r": {
+   "S1": 0.156,
+   "ST": 0.2,
+   "S1_95ci_N50k": [
+    0.145,
+    0.165
+   ]
+  },
+  "LF": {
+   "S1": 0.065,
+   "ST": 0.091,
+   "S1_95ci_N50k": [
+    0.054,
+    0.073
+   ]
+  },
+  "a": {
+   "S1": 0.128,
+   "ST": 0.21,
+   "S1_95ci_N50k": [
+    0.121,
+    0.141
+   ]
+  },
+  "theta": {
+   "S1": 0.102,
+   "ST": 0.173,
+   "S1_95ci_N50k": [
+    0.096,
+    0.115
+   ]
+  },
+  "w_th": {
+   "S1": 0.073,
+   "ST": 0.134,
+   "S1_95ci_N50k": [
+    0.071,
+    0.09
+   ]
+  },
+  "e": {
+   "S1": 0.285,
+   "ST": 0.318,
+   "S1_95ci_N50k": [
+    0.282,
+    0.3
+   ]
+  },
+  "WUE_ev": {
+   "S1": 0.028,
+   "ST": 0.045,
+   "S1_95ci_N50k": [
+    0.023,
+    0.039
+   ]
+  },
+  "PUE_ev": {
+   "S1": -0.0,
+   "ST": 0.002,
+   "S1_95ci_N50k": [
+    -0.003,
+    0.012
+   ]
+  },
+  "PUE_air": {
+   "S1": -0.001,
+   "ST": 0.001,
+   "S1_95ci_N50k": [
+    -0.004,
+    0.012
+   ]
+  }
+ },
+ "water_grouped_S1": {
+  "demand(r,LF)": 0.22,
+  "supply(a,theta,w_th)": 0.3,
+  "cooling(e,WUE,PUE)": 0.31
+ },
+ "hist_W": [
+  0.0281,
+  0.0817,
+  0.1098,
+  0.1218,
+  0.1195,
+  0.1074,
+  0.0937,
+  0.0772,
+  0.0626,
+  0.0476,
+  0.0377,
+  0.0288,
+  0.0213,
+  0.0168,
+  0.0119,
+  0.0093,
+  0.0067,
+  0.0048,
+  0.0038,
+  0.0026,
+  0.0019,
+  0.0014,
+  0.0011,
+  0.0025
+ ],
+ "robustness": {
+  "closed-loop fleet, e~U(0,0.4)": {
+   "D_TWh": [
+    17.03,
+    30.3,
+    48.24
+   ],
+   "C_Mt": [
+    0.28,
+    3.55,
+    13.89
+   ],
+   "W_dir_Mm3": [
+    1.52,
+    6.66,
+    16.96
+   ],
+   "W_ind_Mm3": [
+    0.56,
+    7.73,
+    39.98
+   ],
+   "W_tot_Mm3": [
+    4.35,
+    15.91,
+    49.49
+   ],
+   "indirect_share_median": 0.55,
+   "P(W_ind>W_dir)": 0.558,
+   "rho_C_W": 0.81,
+   "W_ind_full_attribution_Mm3": [
+    547.18,
+    973.41,
+    1549.47
+   ],
+   "S1_water": {
+    "r": 0.12,
+    "LF": 0.05,
+    "a": 0.24,
+    "theta": 0.18,
+    "w_th": 0.13,
+    "e": 0.07,
+    "WUE_ev": 0.01,
+    "PUE_ev": 0.0,
+    "PUE_air": 0.0
+   },
+   "S1_carbon_a_theta": [
+    0.41,
+    0.31
+   ]
+  },
+  "realization from US queue only, Tri(0.05,0.23,0.50)": {
+   "D_TWh": [
+    13.69,
+    31.7,
+    56.97
+   ],
+   "C_Mt": [
+    0.28,
+    3.58,
+    15.4
+   ],
+   "W_dir_Mm3": [
+    2.3,
+    15.89,
+    48.98
+   ],
+   "W_ind_Mm3": [
+    0.54,
+    7.83,
+    43.79
+   ],
+   "W_tot_Mm3": [
+    6.23,
+    27.26,
+    76.76
+   ],
+   "indirect_share_median": 0.35,
+   "P(W_ind>W_dir)": 0.322,
+   "rho_C_W": 0.69,
+   "W_ind_full_attribution_Mm3": [
+    439.63,
+    1018.24,
+    1829.89
+   ],
+   "S1_water": {
+    "r": 0.26,
+    "LF": 0.06,
+    "a": 0.12,
+    "theta": 0.09,
+    "w_th": 0.06,
+    "e": 0.24,
+    "WUE_ev": 0.03,
+    "PUE_ev": 0.0,
+    "PUE_air": 0.0
+   },
+   "S1_carbon_a_theta": [
+    0.36,
+    0.27
+   ]
+  },
+  "thermal water down to 0 (seawater once-through)": {
+   "D_TWh": [
+    17.03,
+    30.3,
+    48.24
+   ],
+   "C_Mt": [
+    0.28,
+    3.55,
+    13.89
+   ],
+   "W_dir_Mm3": [
+    2.36,
+    15.81,
+    43.31
+   ],
+   "W_ind_Mm3": [
+    0.24,
+    5.97,
+    37.8
+   ],
+   "W_tot_Mm3": [
+    5.79,
+    25.2,
+    65.61
+   ],
+   "indirect_share_median": 0.29,
+   "P(W_ind>W_dir)": 0.278,
+   "rho_C_W": 0.61,
+   "W_ind_full_attribution_Mm3": [
+    547.18,
+    973.41,
+    1549.47
+   ],
+   "S1_water": {
+    "r": 0.15,
+    "LF": 0.07,
+    "a": 0.11,
+    "theta": 0.08,
+    "w_th": 0.1,
+    "e": 0.3,
+    "WUE_ev": 0.03,
+    "PUE_ev": 0.0,
+    "PUE_air": 0.0
+   },
+   "S1_carbon_a_theta": [
+    0.41,
+    0.31
+   ]
+  }
  }
 }

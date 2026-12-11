@@ -1,129 +1,206 @@
 """Carbon and water footprints of data-centre electricity demand in Brazil, 2036.
 
-Extends the demand model of monte_carlo_brasil.py with on-site (direct) and
-off-site (indirect, electricity-related) water consumption, under two accounting
-conventions. Run: python3 modelo_agua_carbono.py  (numpy only; fixed seed)
+Extends the demand model of cenarios/monte_carlo_brasil.py with on-site (direct)
+and off-site (indirect, electricity-related) water consumption under attributional
+and consequential accounting conventions.
+
+Run: python3 modelo_agua_carbono.py   (numpy only; fixed seed)
 """
 import json
+import os
+
 import numpy as np
 
 SEED = 20261210
-N = 200_000
-Q_GW, H = 20.7, 8760
-EF_SIN, EF_FOSSIL = 0.0385, 0.5895          # tCO2/MWh (MCTI 2023; IEMA 2024)
+N = 200_000                     # base sample size (Saltelli); model runs = N*(k+2)
+Q_GW, H = 20.7, 8760            # queued data-centre load (EPE); hours per year
+EF_SIN = 0.0385                 # tCO2/MWh, SIN average 2023 (MCTI)
+EF_FOS = 0.5895                 # tCO2e/MWh, SIN fossil-fleet average 2024 (IEMA)
+EF_GAS = 0.390                  # tCO2e/MWh, gas combined cycle 2024 (IEMA)
+F_AVG = EF_SIN / EF_FOS         # fossil-equivalent share of average SIN supply
+W_GAS_TOWER = 205 * 3.785e-3    # m3/MWh, NGCC with cooling tower (Macknick 2012, median)
+W_GAS_OT = 100 * 3.785e-3       # m3/MWh, NGCC once-through (Macknick 2012, median)
+W_COAL_TOWER = 687 * 3.785e-3   # m3/MWh, coal generic tower (Macknick 2012, median)
+WUE_AIR = 0.05                  # L/kWh, closed-loop air-cooled chillers
 
-# Attributional water intensity of average SIN electricity (m3/MWh)
-NET_EVAP_BR = 885.0          # m3/s, 2019 (ANA 2021)
-SIN_AREA_SHARE = 0.72        # SIN reservoirs, share of evaporating area (ANA 2021)
-GEN_2019_TWH = 626.0         # total Brazilian generation 2019
+# Attributional water intensity of average Brazilian electricity (m3/MWh)
+NET_EVAP_BR = 885.0             # m3/s, net evaporation of artificial reservoirs, 2019 (ANA 2021)
+SIN_AREA_SHARE = 0.72           # SIN reservoirs' share of evaporating area (ANA 2021)
+GEN_2019_TWH = 626.0            # Brazilian electricity generation, 2019
 SEC_YR = 365.25 * 86400
-WI_FULL = NET_EVAP_BR * SIN_AREA_SHARE * SEC_YR / (GEN_2019_TWH * 1e6)   # m3/MWh
-HYDRO_SHARE = 0.55           # approx. hydro share of generation
-WI_WEIGHTED = 1.72 * HYDRO_SHARE   # Liang (2026) hydro factor x hydro share
+WI_FULL = NET_EVAP_BR * SIN_AREA_SHARE * SEC_YR / (GEN_2019_TWH * 1e6)
+HYDRO_SHARE = 0.609             # hydro share of generation, 2024 (MME)
+WI_WEIGHTED = 1.72 * HYDRO_SHARE  # Liang (2026) hydro factor x hydro share
 
-NAMES = ["r", "LF", "a", "theta", "e", "WUE_ev", "w_th", "PUE_ev", "PUE_air"]
+NAMES = ["r", "LF", "a", "theta", "w_th", "e", "WUE_ev", "PUE_ev", "PUE_air"]
 
 
-def sample(rng, n):
+def sample(rng, n, r_dist=(0.10, 0.235, 0.40), e_max=1.0, wth=(W_GAS_OT, W_COAL_TOWER)):
     return np.column_stack([
-        rng.triangular(0.10, 0.235, 0.40, n),   # r   realization share of queue
-        rng.uniform(0.5, 0.9, n),               # LF  load factor
-        rng.uniform(0.0, 1.0, n),               # a   additional renewable share
-        rng.uniform(0.0, 1.0, n),               # theta thermal share of residual supply
-        rng.uniform(0.0, 1.0, n),               # e   share of IT load with evaporative cooling
-        rng.uniform(1.0, 2.0, n),               # WUE of evaporative cooling (L/kWh)
-        rng.uniform(0.75, 2.6, n),              # thermal water consumption (m3/MWh)
-        rng.uniform(1.15, 1.35, n),             # PUE evaporative
-        rng.uniform(1.30, 1.60, n),             # PUE air-cooled chillers
+        rng.triangular(*r_dist, n),         # r      realization share of the queue
+        rng.uniform(0.5, 0.9, n),           # LF     load factor
+        rng.uniform(0.0, 1.0, n),           # a      share matched by additional renewables
+        rng.uniform(0.0, 1.0, n),           # theta  thermal share of residual supply
+        rng.uniform(*wth, n),               # w_th   thermal water consumption (m3/MWh)
+        rng.uniform(0.0, e_max, n),         # e      evaporative share of IT load
+        rng.uniform(1.0, 2.0, n),           # WUE_ev L/kWh
+        rng.uniform(1.15, 1.35, n),         # PUE_ev
+        rng.uniform(1.30, 1.60, n),         # PUE_air
     ])
 
 
-WUE_AIR = 0.05  # L/kWh, closed-loop air-cooled chillers
-
-
 def parts(x):
-    r, lf, a, th, e, wue, wth, pev, pair = x.T
-    D = Q_GW * r * lf * H / 1000.0                       # TWh (facility)
+    r, lf, a, th, wth, e, wue, pev, pair = x.T
+    D = Q_GW * r * lf * H / 1000.0                  # TWh, facility (grid) demand
     pue = e * pev + (1 - e) * pair
-    E_it = D / pue                                       # TWh
-    W_dir = E_it * (e * wue + (1 - e) * WUE_AIR)         # Mm3 (TWh x L/kWh = 1e6 m3)
-    res = D * (1 - a)
-    ef = EF_SIN + th * (EF_FOSSIL - EF_SIN)
-    C = res * ef                                         # MtCO2
-    W_ind = res * th * wth                               # Mm3 (TWh x m3/MWh)
+    E_it = D / pue                                  # TWh
+    W_dir = E_it * (e * wue + (1 - e) * WUE_AIR)    # Mm3  (TWh x L/kWh)
+    s = F_AVG + th * (1 - F_AVG)                    # fossil-equivalent share of residual supply
+    res = D * (1 - a)                               # TWh not matched by additional renewables
+    C = res * s * EF_FOS                            # MtCO2
+    W_ind = res * s * wth                           # Mm3  (TWh x m3/MWh)
     return D, C, W_dir, W_ind
 
 
-def carbon(x): return parts(x)[1]
-def water(x): _, _, wd, wi = parts(x); return wd + wi
+def carbon(x):
+    return parts(x)[1]
+
+
+def water(x):
+    _, _, wd, wi = parts(x)
+    return wd + wi
 
 
 def sobol(model, A, B):
+    """First-order and total-order indices (Saltelli design, Jansen estimators)."""
     fA, fB = model(A), model(B)
     var = np.var(np.concatenate([fA, fB]), ddof=1)
     s1, st = [], []
     for i in range(A.shape[1]):
-        ABi = A.copy(); ABi[:, i] = B[:, i]
+        ABi = A.copy()
+        ABi[:, i] = B[:, i]
         f = model(ABi)
         s1.append(1 - np.mean((fB - f) ** 2) / (2 * var))
         st.append(np.mean((fA - f) ** 2) / (2 * var))
-    return s1, st
+    return np.array(s1), np.array(st)
+
+
+def sobol_ci(model, A, B, reps=200, seed=1):
+    """Bootstrap 95% intervals for first-order indices."""
+    rng = np.random.default_rng(seed)
+    fA, fB = model(A), model(B)
+    fAB = []
+    for i in range(A.shape[1]):
+        ABi = A.copy()
+        ABi[:, i] = B[:, i]
+        fAB.append(model(ABi))
+    n = len(fA)
+    est = []
+    for _ in range(reps):
+        idx = rng.integers(0, n, n)
+        a, b = fA[idx], fB[idx]
+        var = np.var(np.concatenate([a, b]), ddof=1)
+        est.append([1 - np.mean((b - f[idx]) ** 2) / (2 * var) for f in fAB])
+    est = np.array(est)
+    return np.percentile(est, 2.5, axis=0), np.percentile(est, 97.5, axis=0)
 
 
 def q(v):
-    p = np.percentile(v, [5, 50, 95]); return [round(float(z), 2) for z in p]
+    return [round(float(z), 2) for z in np.percentile(v, [5, 50, 95])]
+
+
+def summarize(A):
+    D, C, Wd, Wi = parts(A)
+    W = Wd + Wi
+    return {"D_TWh": q(D), "C_Mt": q(C), "W_dir_Mm3": q(Wd), "W_ind_Mm3": q(Wi), "W_tot_Mm3": q(W),
+            "indirect_share_median": round(float(np.median(Wi / W)), 2),
+            "P(W_ind>W_dir)": round(float(np.mean(Wi > Wd)), 3),
+            "rho_C_W": round(float(np.corrcoef(C, W)[0, 1]), 2),
+            "W_ind_full_attribution_Mm3": q(D * WI_FULL)}
 
 
 def main():
-    out = {"WI_full_m3_per_MWh": round(WI_FULL, 1), "WI_weighted_m3_per_MWh": round(WI_WEIGHTED, 2)}
-    # Deterministic accounting matrix, Scenario A (30 TWh facility, PUE 1.3)
-    D = 30.0; E_it = D / 1.3
-    mat = {}
-    for cool, wue in (("evaporative 1.8 L/kWh", 1.8), ("air-cooled 0.05 L/kWh", 0.05)):
-        wd = E_it * wue
-        mat[cool] = {
-            "direct_Mm3": round(wd, 2),
-            "attrib_instream": {"C_Mt": round(D * EF_SIN, 2), "W_ind_Mm3": 0.0},
-            "attrib_weighted": {"C_Mt": round(D * EF_SIN, 2), "W_ind_Mm3": round(D * WI_WEIGHTED, 1)},
-            "attrib_full": {"C_Mt": round(D * EF_SIN, 2), "W_ind_Mm3": round(D * WI_FULL, 0)},
-            "conseq_gasCC": {"C_Mt": round(D * 0.39, 2), "W_ind_Mm3": round(D * 0.75, 1)},
-            "conseq_fossilavg": {"C_Mt": round(D * EF_FOSSIL, 2), "W_ind_Mm3": round(D * 2.6, 1)},
-            "conseq_newwind": {"C_Mt": 0.0, "W_ind_Mm3": 0.0},
-        }
-    out["scenarioA_matrix"] = mat
+    out = {"WI_full_m3_per_MWh": round(WI_FULL, 1), "WI_weighted_m3_per_MWh": round(WI_WEIGHTED, 2),
+           "W_gas_tower": round(W_GAS_TOWER, 3), "W_gas_ot": round(W_GAS_OT, 3),
+           "W_coal_tower": round(W_COAL_TOWER, 3), "F_avg": round(F_AVG, 4)}
 
-    # Site archetypes: 100 MW IT, LF 0.8 -> IT energy
-    E_it = 0.1 * 0.8 * H / 1000  # TWh
-    arche = {
-        "SP grid, evaporative": dict(pue=1.25, wue=1.8, sup="grid"),
-        "SP grid, air-cooled": dict(pue=1.45, wue=0.05, sup="grid"),
-        "CE dedicated wind, air-cooled": dict(pue=1.45, wue=0.05, sup="wind"),
-        "CE dedicated wind, evaporative": dict(pue=1.25, wue=1.8, sup="wind"),
+    # Deterministic accounting matrix, Scenario A (30 TWh facility demand, PUE 1.3)
+    D = 30.0
+    E_it = D / 1.3
+    out["scenarioA"] = {
+        "E_it_TWh": round(E_it, 2),
+        "direct_evap_1.8_Mm3": round(E_it * 1.8, 1),
+        "direct_air_0.05_Mm3": round(E_it * WUE_AIR, 2),
+        "attrib": {"C_Mt": round(D * EF_SIN, 2), "W_instream": 0.0,
+                   "W_weighted": round(D * WI_WEIGHTED, 1), "W_full": round(D * WI_FULL, 0)},
+        "conseq_gas": {"C_Mt": round(D * EF_GAS, 2), "W": round(D * W_GAS_TOWER, 1)},
+        "conseq_fossil": {"C_Mt": round(D * EF_FOS, 2), "W": round(D * W_COAL_TOWER, 1)},
     }
-    ar = {}
-    for k, v in arche.items():
-        Df = E_it * v["pue"]; wd = E_it * v["wue"]
-        if v["sup"] == "grid":
-            ar[k] = {"facility_TWh": round(Df, 3), "direct_Mm3": round(wd, 3),
-                     "C_attrib_Mt": round(Df * EF_SIN, 3), "C_conseq_gas_Mt": round(Df * 0.39, 3),
-                     "Wind_conseq_gas_Mm3": round(Df * 0.75, 3), "Wind_attrib_full_Mm3": round(Df * WI_FULL, 2)}
-        else:
-            ar[k] = {"facility_TWh": round(Df, 3), "direct_Mm3": round(wd, 3), "C_Mt": 0.0, "Wind_Mm3": 0.0}
-    out["archetypes_100MW_IT"] = ar
 
+    # Site archetypes at equal IT output: 100 MW IT, load factor 0.8
+    E_it = 0.1 * 0.8 * H / 1000
+    ar = {}
+    for name, pue, wue, sup in (("grid, evaporative", 1.25, 1.8, "grid"), ("grid, air-cooled", 1.45, WUE_AIR, "grid"),
+                                ("wind, evaporative", 1.25, 1.8, "wind"), ("wind, air-cooled", 1.45, WUE_AIR, "wind")):
+        Df = E_it * pue
+        wd = E_it * wue
+        if sup == "grid":
+            ar[name] = {"TWh": round(Df, 3), "W_dir": round(wd, 3), "W_ind_gas": round(Df * W_GAS_TOWER, 3),
+                        "W_tot_gas": round(wd + Df * W_GAS_TOWER, 3), "C_gas_kt": round(Df * EF_GAS * 1000, 0),
+                        "W_ind_full": round(Df * WI_FULL, 2), "W_tot_full": round(wd + Df * WI_FULL, 2),
+                        "C_attrib_kt": round(Df * EF_SIN * 1000, 1)}
+        else:
+            ar[name] = {"TWh": round(Df, 3), "W_dir": round(wd, 3), "W_ind": 0.0, "C_kt": 0.0}
+    g_e, g_a = ar["grid, evaporative"], ar["grid, air-cooled"]
+    saved = g_e["W_tot_gas"] - g_a["W_tot_gas"]
+    extra_c = (g_a["C_gas_kt"] - g_e["C_gas_kt"]) * 1000
+    out["archetypes"] = ar
+    out["trade"] = {"water_saved_Mm3": round(saved, 3), "saved_pct": round(100 * saved / g_e["W_tot_gas"], 1),
+                    "extra_CO2_t": extra_c, "m3_per_tCO2": round(saved * 1e6 / extra_c, 1),
+                    "direct_cut_pct": round(100 * (1 - g_a["W_dir"] / g_e["W_dir"]), 1),
+                    "extra_energy_pct": round(100 * (1.45 / 1.25 - 1), 1)}
+
+    # Liang (2026) benchmark: ~550 MW IT, PUE 1.5, WUE 1.8 L/kWh, full load
+    E_l = 0.55 * H / 1000
+    out["liang_benchmark"] = {"direct": round(E_l * 1.8, 2), "indirect_gas": round(E_l * 1.5 * W_GAS_TOWER, 2),
+                              "total": round(E_l * 1.8 + E_l * 1.5 * W_GAS_TOWER, 1), "liang_total": 16.1}
+
+    # Monte Carlo, base case (no prior on cooling)
     rng = np.random.default_rng(SEED)
     A, B = sample(rng, N), sample(rng, N)
-    D, C, Wd, Wi = parts(A)
-    W = Wd + Wi
-    out["MC"] = {"D_TWh": q(D), "C_Mt": q(C), "W_dir_Mm3": q(Wd), "W_ind_Mm3": q(Wi), "W_tot_Mm3": q(W),
-                 "share_indirect_median": round(float(np.median(Wi / W)), 2),
-                 "P(W_ind > W_dir)": round(float(np.mean(Wi > Wd)), 3),
-                 "corr_C_W": round(float(np.corrcoef(C, W)[0, 1]), 2)}
+    out["MC_base"] = summarize(A)
     for lab, m in (("carbon", carbon), ("water", water)):
         s1, st = sobol(m, A, B)
-        out[f"sobol_{lab}"] = {n: [round(float(a), 3), round(float(b), 3)] for n, a, b in zip(NAMES, s1, st)}
-    print(json.dumps(out, indent=1))
-    json.dump(out, open("resultados_agua_carbono.json", "w"), indent=1)
+        lo, hi = sobol_ci(m, A[:50_000], B[:50_000])
+        out[f"sobol_{lab}"] = {n: {"S1": round(float(a), 3), "ST": round(float(b), 3),
+                                   "S1_95ci_N50k": [round(float(l), 3), round(float(h), 3)]}
+                               for n, a, b, l, h in zip(NAMES, s1, st, lo, hi)}
+    s1w, _ = sobol(water, A, B)
+    out["water_grouped_S1"] = {"demand(r,LF)": round(float(s1w[0] + s1w[1]), 2),
+                               "supply(a,theta,w_th)": round(float(s1w[2] + s1w[3] + s1w[4]), 2),
+                               "cooling(e,WUE,PUE)": round(float(s1w[5:].sum()), 2)}
+    edges = np.arange(0, 125, 5.0)
+    _, _, wd, wi = parts(A)
+    cnt, _ = np.histogram(np.clip(wd + wi, 0, 119.99), bins=edges)
+    out["hist_W"] = (cnt / cnt.sum()).round(4).tolist()
+
+    # Robustness variants
+    rob = {}
+    for name, kw in (("closed-loop fleet, e~U(0,0.4)", dict(e_max=0.4)),
+                     ("realization from US queue only, Tri(0.05,0.23,0.50)", dict(r_dist=(0.05, 0.23, 0.50))),
+                     ("thermal water down to 0 (seawater once-through)", dict(wth=(0.0, W_COAL_TOWER)))):
+        g = np.random.default_rng(SEED + 1)
+        A2, B2 = sample(g, N // 2, **kw), sample(g, N // 2, **kw)
+        s1, _ = sobol(water, A2, B2)
+        s1c, _ = sobol(carbon, A2, B2)
+        rob[name] = {**summarize(A2), "S1_water": {n: round(float(v), 2) for n, v in zip(NAMES, s1)},
+                     "S1_carbon_a_theta": [round(float(s1c[2]), 2), round(float(s1c[3]), 2)]}
+    out["robustness"] = rob
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "resultados_agua_carbono.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+    print(json.dumps(out, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
