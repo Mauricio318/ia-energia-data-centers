@@ -26,7 +26,8 @@ WUE_AIR = 0.05                  # L/kWh, closed-loop air-cooled chillers
 # Attributional water intensity of average Brazilian electricity (m3/MWh)
 NET_EVAP_BR = 885.0             # m3/s, net evaporation of artificial reservoirs, 2019 (ANA 2021)
 SIN_AREA_SHARE = 0.72           # SIN reservoirs' share of evaporating area (ANA 2021)
-GEN_2019_TWH = 626.0            # Brazilian electricity generation, 2019
+GEN_2019_TWH = 626.3            # Brazilian electricity generation, 2019 (EPE, BEN 2020)
+HYDRO_2019_TWH = 397.877        # hydropower generation, 2019 (EPE, BEN 2020, Table 2.6)
 SEC_YR = 365.25 * 86400
 WI_FULL = NET_EVAP_BR * SIN_AREA_SHARE * SEC_YR / (GEN_2019_TWH * 1e6)
 HYDRO_SHARE = 0.609             # hydro share of generation, 2024 (MME)
@@ -120,7 +121,7 @@ def summarize(A):
 
 
 def main():
-    out = {"WI_full_m3_per_MWh": round(WI_FULL, 1), "WI_weighted_m3_per_MWh": round(WI_WEIGHTED, 2),
+    out = {"WI_full_m3_per_MWh": round(WI_FULL, 1), "WI_full_per_hydro_MWh": round(WI_FULL * GEN_2019_TWH / HYDRO_2019_TWH, 1), "WI_weighted_m3_per_MWh": round(WI_WEIGHTED, 2),
            "W_gas_tower": round(W_GAS_TOWER, 3), "W_gas_ot": round(W_GAS_OT, 3),
            "W_coal_tower": round(W_COAL_TOWER, 3), "F_avg": round(F_AVG, 4)}
 
