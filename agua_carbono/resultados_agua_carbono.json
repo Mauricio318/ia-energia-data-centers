@@ -1,0 +1,196 @@
+{
+ "WI_full_m3_per_MWh": 32.1,
+ "WI_weighted_m3_per_MWh": 0.95,
+ "scenarioA_matrix": {
+  "evaporative 1.8 L/kWh": {
+   "direct_Mm3": 41.54,
+   "attrib_instream": {
+    "C_Mt": 1.16,
+    "W_ind_Mm3": 0.0
+   },
+   "attrib_weighted": {
+    "C_Mt": 1.16,
+    "W_ind_Mm3": 28.4
+   },
+   "attrib_full": {
+    "C_Mt": 1.16,
+    "W_ind_Mm3": 964.0
+   },
+   "conseq_gasCC": {
+    "C_Mt": 11.7,
+    "W_ind_Mm3": 22.5
+   },
+   "conseq_fossilavg": {
+    "C_Mt": 17.69,
+    "W_ind_Mm3": 78.0
+   },
+   "conseq_newwind": {
+    "C_Mt": 0.0,
+    "W_ind_Mm3": 0.0
+   }
+  },
+  "air-cooled 0.05 L/kWh": {
+   "direct_Mm3": 1.15,
+   "attrib_instream": {
+    "C_Mt": 1.16,
+    "W_ind_Mm3": 0.0
+   },
+   "attrib_weighted": {
+    "C_Mt": 1.16,
+    "W_ind_Mm3": 28.4
+   },
+   "attrib_full": {
+    "C_Mt": 1.16,
+    "W_ind_Mm3": 964.0
+   },
+   "conseq_gasCC": {
+    "C_Mt": 11.7,
+    "W_ind_Mm3": 22.5
+   },
+   "conseq_fossilavg": {
+    "C_Mt": 17.69,
+    "W_ind_Mm3": 78.0
+   },
+   "conseq_newwind": {
+    "C_Mt": 0.0,
+    "W_ind_Mm3": 0.0
+   }
+  }
+ },
+ "archetypes_100MW_IT": {
+  "SP grid, evaporative": {
+   "facility_TWh": 0.876,
+   "direct_Mm3": 1.261,
+   "C_attrib_Mt": 0.034,
+   "C_conseq_gas_Mt": 0.342,
+   "Wind_conseq_gas_Mm3": 0.657,
+   "Wind_attrib_full_Mm3": 28.14
+  },
+  "SP grid, air-cooled": {
+   "facility_TWh": 1.016,
+   "direct_Mm3": 0.035,
+   "C_attrib_Mt": 0.039,
+   "C_conseq_gas_Mt": 0.396,
+   "Wind_conseq_gas_Mm3": 0.762,
+   "Wind_attrib_full_Mm3": 32.64
+  },
+  "CE dedicated wind, air-cooled": {
+   "facility_TWh": 1.016,
+   "direct_Mm3": 0.035,
+   "C_Mt": 0.0,
+   "Wind_Mm3": 0.0
+  },
+  "CE dedicated wind, evaporative": {
+   "facility_TWh": 0.876,
+   "direct_Mm3": 1.261,
+   "C_Mt": 0.0,
+   "Wind_Mm3": 0.0
+  }
+ },
+ "MC": {
+  "D_TWh": [
+   17.05,
+   30.26,
+   48.16
+  ],
+  "C_Mt": [
+   0.29,
+   3.57,
+   13.95
+  ],
+  "W_dir_Mm3": [
+   2.34,
+   15.89,
+   43.29
+  ],
+  "W_ind_Mm3": [
+   0.38,
+   8.47,
+   41.55
+  ],
+  "W_tot_Mm3": [
+   6.58,
+   27.4,
+   70.19
+  ],
+  "share_indirect_median": 0.36,
+  "P(W_ind > W_dir)": 0.34,
+  "corr_C_W": 0.72
+ },
+ "sobol_carbon": {
+  "r": [
+   0.079,
+   0.129
+  ],
+  "LF": [
+   0.037,
+   0.059
+  ],
+  "a": [
+   0.403,
+   0.547
+  ],
+  "theta": [
+   0.314,
+   0.449
+  ],
+  "e": [
+   0.003,
+   0.0
+  ],
+  "WUE_ev": [
+   0.003,
+   0.0
+  ],
+  "w_th": [
+   0.003,
+   0.0
+  ],
+  "PUE_ev": [
+   0.003,
+   0.0
+  ],
+  "PUE_air": [
+   0.003,
+   0.0
+  ]
+ },
+ "sobol_water": {
+  "r": [
+   0.154,
+   0.201
+  ],
+  "LF": [
+   0.069,
+   0.091
+  ],
+  "a": [
+   0.137,
+   0.222
+  ],
+  "theta": [
+   0.142,
+   0.223
+  ],
+  "e": [
+   0.273,
+   0.307
+  ],
+  "WUE_ev": [
+   0.031,
+   0.043
+  ],
+  "w_th": [
+   0.043,
+   0.083
+  ],
+  "PUE_ev": [
+   0.001,
+   0.002
+  ],
+  "PUE_air": [
+   0.001,
+   0.001
+  ]
+ }
+}

@@ -70,3 +70,7 @@ Ver `CITATION.cff`. Enquanto o artigo estiver em avaliação, cite este reposit�
 ## English summary
 
 Supplementary data and code for the manuscript *Efficiency gains versus absolute growth in AI-driven data center electricity demand: an evidence-graded synthesis and a probabilistic assessment for Brazil*. `revisao/` holds the search strategy, PRISMA-ScR counts and the 31 included studies; `cenarios/` holds the deterministic scenarios (`cenarios_brasil.py`) and the Monte Carlo / Sobol analysis (`monte_carlo_brasil.py`) with all outputs. File and variable names are in Portuguese; `entradas.csv` documents every input with its source.
+
+## Pegadas de carbono e de água (agua_carbono/)
+
+`python3 agua_carbono/modelo_agua_carbono.py` (requer numpy; semente fixa) estende o modelo de demanda com o consumo de água no local (resfriamento) e fora dele (geração de eletricidade), sob as convenções atribucional e consequencial. Inclui a matriz de contabilidade do Cenário A (30 TWh), os arquétipos de localização (São Paulo na rede e Ceará com eólica dedicada) e o Monte Carlo com índices de Sobol para carbono e água. Resultados em `agua_carbono/resultados_agua_carbono.json`.
