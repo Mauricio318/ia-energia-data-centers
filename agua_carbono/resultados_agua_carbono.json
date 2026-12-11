@@ -1,6 +1,11 @@
 {
- "WI_full_m3_per_MWh": 32.1,
- "WI_full_per_hydro_MWh": 50.5,
+ "WI_full_m3_per_MWh": 31.9,
+ "WI_full_per_hydro_MWh": 50.2,
+ "WI_full_range_2001_2019": [
+  24.2,
+  40.4
+ ],
+ "SIN_share_2019": 0.716,
  "WI_weighted_m3_per_MWh": 1.05,
  "W_gas_tower": 0.776,
  "W_gas_ot": 0.379,
@@ -14,7 +19,7 @@
    "C_Mt": 1.16,
    "W_instream": 0.0,
    "W_weighted": 31.4,
-   "W_full": 963.0
+   "W_full": 957.0
   },
   "conseq_gas": {
    "C_Mt": 11.7,
@@ -32,8 +37,8 @@
    "W_ind_gas": 0.68,
    "W_tot_gas": 1.941,
    "C_gas_kt": 342.0,
-   "W_ind_full": 28.13,
-   "W_tot_full": 29.39,
+   "W_ind_full": 27.96,
+   "W_tot_full": 29.22,
    "C_attrib_kt": 33.7
   },
   "grid, air-cooled": {
@@ -42,8 +47,8 @@
    "W_ind_gas": 0.788,
    "W_tot_gas": 0.824,
    "C_gas_kt": 396.0,
-   "W_ind_full": 32.63,
-   "W_tot_full": 32.66,
+   "W_ind_full": 32.43,
+   "W_tot_full": 32.47,
    "C_attrib_kt": 39.1
   },
   "wind, evaporative": {
@@ -103,9 +108,9 @@
   "P(W_ind>W_dir)": 0.323,
   "rho_C_W": 0.67,
   "W_ind_full_attribution_Mm3": [
-   547.28,
-   971.7,
-   1546.37
+   544.02,
+   965.9,
+   1537.15
   ]
  },
  "sobol_carbon": {
@@ -318,9 +323,9 @@
    "P(W_ind>W_dir)": 0.558,
    "rho_C_W": 0.81,
    "W_ind_full_attribution_Mm3": [
-    546.92,
-    972.95,
-    1548.73
+    543.66,
+    967.14,
+    1539.49
    ],
    "S1_water": {
     "r": 0.12,
@@ -368,9 +373,9 @@
    "P(W_ind>W_dir)": 0.322,
    "rho_C_W": 0.69,
    "W_ind_full_attribution_Mm3": [
-    439.42,
-    1017.75,
-    1829.02
+    436.79,
+    1011.68,
+    1818.11
    ],
    "S1_water": {
     "r": 0.26,
@@ -418,9 +423,9 @@
    "P(W_ind>W_dir)": 0.278,
    "rho_C_W": 0.61,
    "W_ind_full_attribution_Mm3": [
-    546.92,
-    972.95,
-    1548.73
+    543.66,
+    967.14,
+    1539.49
    ],
    "S1_water": {
     "r": 0.15,

@@ -74,3 +74,5 @@ Supplementary data and code for the manuscript *Efficiency gains versus absolute
 ## Pegadas de carbono e de água (agua_carbono/)
 
 `python3 agua_carbono/modelo_agua_carbono.py` (requer numpy; semente fixa) estende o modelo de demanda com o consumo de água no local (resfriamento) e fora dele (geração de eletricidade), sob as convenções atribucional e consequencial. Inclui a matriz de contabilidade do Cenário A (30 TWh), os arquétipos de localização (São Paulo na rede e Ceará com eólica dedicada) e o Monte Carlo com índices de Sobol para carbono e água. Resultados em `agua_carbono/resultados_agua_carbono.json`.
+
+`agua_carbono/evaporacao_sin_2001_2019.csv`: evaporação líquida anual (m³/s) somada sobre os 157 reservatórios marcados como integrantes do SIN (coluna `SIN_ONS = sim`) e sobre todos os reservatórios, a partir da planilha da ANA `evp_liquida_reservatorios_anualOK2.xlsx` (catálogo SNIRH, registro c5b45a6e-69df-4a26-9dd9-846160b10e2a). A soma de todos os reservatórios reproduz o total nacional publicado pela ANA em cada ano.
