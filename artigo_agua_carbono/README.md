@@ -30,6 +30,10 @@ Semente fixa (20261210); N = 200.000 amostras base, 2,4 milhões de avaliações
 - Consequencial: fração fóssil equivalente s = f_med + θ(1 − f_med); c = s · 589,5 kgCO₂e/MWh; w = s · w_th + (1 − s) · w_h.
 - Resfriamento: evaporativo (PUE 1,15–1,35; WUE 1,0–2,0 L/kWh) ou chillers a ar em circuito fechado (PUE 1,30–1,60; WUE 0,05 L/kWh, igual ao teto do Redata, Lei 15.504/2026).
 
+## Como citar
+
+Use o DOI do Zenodo indicado no README principal (versão 1.0.0) ou o `CITATION.cff` da raiz.
+
 ## Licença
 
-Código: MIT. Dados e textos: CC BY 4.0 (ver `LICENSE` na raiz do repositório).
+Código: MIT (ver `LICENSE` na raiz do repositório). Dados e textos: CC BY 4.0.

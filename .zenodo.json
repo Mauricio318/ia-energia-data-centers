@@ -1,0 +1,30 @@
+{
+  "upload_type": "software",
+  "title": "Data and code: electricity demand, carbon and water footprints of AI-driven data centers in Brazil",
+  "description": "<p>Supplementary data and code for two studies on data center electricity demand in Brazil to 2036.</p><ul><li><b>artigo_agua_carbono/</b>: model, data and results for the manuscript <i>Carbon and water footprints of AI-driven data center growth on a hydro-dominated grid: accounting conventions, cooling and siting in Brazil to 2036</i> (M. Garcia Bimbu and C. da Cunha Machado), submitted to Energy and AI. Self-contained; run <code>python3 modelo_agua_carbono.py</code>.</li><li><b>revisao/</b> and <b>cenarios/</b>: search strategy, included studies and demand and emissions scenarios for a scoping review on AI and data center electricity demand (M. Garcia Bimbu).</li></ul>",
+  "creators": [
+    {
+      "name": "Garcia Bimbu, Mauricio",
+      "affiliation": "Universidade Federal de São Paulo (UNIFESP)",
+      "orcid": "0009-0003-8798-4283"
+    },
+    {
+      "name": "da Cunha Machado, Cláudio",
+      "affiliation": "Universidade de São Paulo, Instituto de Energia e Ambiente (IEE)",
+      "orcid": "0009-0005-7129-3810"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "data centers",
+    "artificial intelligence",
+    "water footprint",
+    "carbon footprint",
+    "hydropower",
+    "Brazil",
+    "Monte Carlo",
+    "Sobol sensitivity"
+  ]
+}
