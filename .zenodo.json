@@ -1,17 +1,12 @@
 {
   "upload_type": "software",
-  "title": "Data and code: electricity demand, carbon and water footprints of AI-driven data centers in Brazil",
-  "description": "<p>Supplementary data and code for two studies on data center electricity demand in Brazil to 2036.</p><ul><li><b>artigo_agua_carbono/</b>: model, data and results for the manuscript <i>Carbon and water footprints of AI-driven data center growth on a hydro-dominated grid: accounting conventions, cooling and siting in Brazil to 2036</i> (M. Garcia Bimbu and C. da Cunha Machado), submitted to Energy and AI. Self-contained; run <code>python3 modelo_agua_carbono.py</code>.</li><li><b>revisao/</b> and <b>cenarios/</b>: search strategy, included studies and demand and emissions scenarios for a scoping review on AI and data center electricity demand (M. Garcia Bimbu).</li></ul>",
+  "title": "O custo energético da expansão da IA: dados e código (demanda de eletricidade de data centers no Brasil até 2036)",
+  "description": "<p>Supplementary data and code for the scoping review <i>O Custo Energético da Expansão da IA: Demanda de Eletricidade de Data Centers, Eficiência e Efeito Rebote</i> (M. Garcia Bimbu): search strategy, PRISMA-ScR counts and included studies (<b>revisao/</b>), and deterministic and Monte Carlo scenarios of data center electricity demand and emissions in Brazil to 2036 (<b>cenarios/</b>).</p>",
   "creators": [
     {
       "name": "Garcia Bimbu, Mauricio",
       "affiliation": "Universidade Federal de São Paulo (UNIFESP)",
       "orcid": "0009-0003-8798-4283"
-    },
-    {
-      "name": "da Cunha Machado, Cláudio",
-      "affiliation": "Universidade de São Paulo, Instituto de Energia e Ambiente (IEE)",
-      "orcid": "0009-0005-7129-3810"
     }
   ],
   "license": "MIT",
@@ -20,11 +15,10 @@
   "keywords": [
     "data centers",
     "artificial intelligence",
-    "water footprint",
-    "carbon footprint",
-    "hydropower",
+    "electricity demand",
+    "emissions",
+    "scoping review",
     "Brazil",
-    "Monte Carlo",
-    "Sobol sensitivity"
+    "Monte Carlo"
   ]
 }

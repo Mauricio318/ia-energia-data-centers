@@ -75,6 +75,4 @@ Supplementary data and code for the manuscript *Efficiency gains versus absolute
 
 ## Outro artigo: pegadas de carbono e de água
 
-Versão arquivada: [doi:10.5281/zenodo.25108172](https://doi.org/10.5281/zenodo.25108172) (v1.0.0).
-
-O material do artigo sobre as pegadas de carbono e de água dos data centers no Brasil está na pasta autocontida [`artigo_agua_carbono/`](artigo_agua_carbono/), com README próprio.
+O material do artigo sobre as pegadas de carbono e de água dos data centers no Brasil fica num repositório próprio: [Mauricio318/agua-carbono-data-centers-brasil](https://github.com/Mauricio318/agua-carbono-data-centers-brasil).
