@@ -4,7 +4,7 @@ title: "O custo energético da expansão da IA: dados e código"
 authors:
   - family-names: "Garcia Bimbu"
     given-names: "Mauricio"
-    affiliation: "Universidade Federal de São Paulo (UNIFESP)"
+    affiliation: "Universidade de São Paulo, Instituto de Matemática e Estatística (IME)"
     orcid: "https://orcid.org/0009-0003-8798-4283"
 repository-code: "https://github.com/Mauricio318/ia-energia-data-centers"
 version: "1.1.0"
